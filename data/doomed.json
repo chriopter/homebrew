@@ -4,7 +4,7 @@
   "summary": "DOOM and DOOM II on the PSP with online co-op and deathmatch",
   "author": "koutsie",
   "ai_used": true,
-  "requires_additional_files": false,
+  "requires_additional_files": true,
   "category": "game",
   "releases": [
     {
