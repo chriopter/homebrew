@@ -8,13 +8,13 @@
   "category": "game",
   "releases": [
     {
-      "tag": "7ab4cee",
+      "tag": "ca0bdbc",
       "url": "https://www.doomed.k0.tel/zip/DooMEd.zip",
-      "published_at": "2026-12-22",
-      "size": 34791708,
-      "sha256": "f98b7ceaaed320512b240acf3ebc25989b47691021489f2288f57ba3d385e357",
-      "eboot_md5": "9d1f97842a781e9b8203149d97c51aff",
-      "changelog": "Added chat to multiplayer games, with ready-made messages or your own text.\nAdded smooth lighting, which softens the steps between light levels.\nNew artwork for the menus and loading screens, a start-up animation and a new XMB animation.\nDooMEd starts about two seconds sooner, and the menus redraw faster.\nFixed sleep on PSP-2000 and newer.\nReduced Memory Stick reads while loading and playing.\nImproved performance on maps with lots of monsters."
+      "published_at": "2026-12-23",
+      "size": 34797050,
+      "sha256": "9be26e9dea64568ed77f9524c726e94df475d19a9b51ac6059dc422875627d49",
+      "eboot_md5": "f24aab37bd54d66e3caddb035e7ab4ae",
+      "changelog": "Browse lobbies now shows every lobby: who hosts it, which game and WADs, the map and the mode.\nLobbies you can join are yellow. DooMEd loads the same WADs and patches as the host by itself.\nFor the other lobbies the list names the file you need.\nDifferent widescreen HUD or sky files no longer keep players apart.\nA search that finds no game for a minute suggests the other kind of network.\nYour PSP nickname and WAD names show in the list and on the website. Bad words are hidden.\nEveryone in a multiplayer game needs this build."
     }
   ],
   "tags": [
