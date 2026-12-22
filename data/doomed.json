@@ -1,0 +1,41 @@
+{
+  "name": "DooMEd",
+  "id": "doomed",
+  "summary": "DOOM and DOOM II on the PSP with online co-op and deathmatch",
+  "author": "koutsie",
+  "ai_used": true,
+  "requires_additional_files": false,
+  "category": "game",
+  "releases": [
+    {
+      "tag": "7ab4cee",
+      "url": "https://www.doomed.k0.tel/zip/DooMEd.zip",
+      "published_at": "2026-12-22",
+      "size": 34791708,
+      "sha256": "f98b7ceaaed320512b240acf3ebc25989b47691021489f2288f57ba3d385e357",
+      "eboot_md5": "9d1f97842a781e9b8203149d97c51aff",
+      "changelog": "Added chat to multiplayer games, with ready-made messages or your own text.\nAdded smooth lighting, which softens the steps between light levels.\nNew artwork for the menus and loading screens, a start-up animation and a new XMB animation.\nDooMEd starts about two seconds sooner, and the menus redraw faster.\nFixed sleep on PSP-2000 and newer.\nReduced Memory Stick reads while loading and playing.\nImproved performance on maps with lots of monsters."
+    }
+  ],
+  "tags": [
+    "ad-hoc support"
+  ],
+  "media": {
+    "screenshots": [
+      "https://www.komstation.com/wp-content/uploads/DooMEd-35.webp",
+      "https://www.komstation.com/wp-content/uploads/DooMEd-31.webp",
+      "https://www.komstation.com/wp-content/uploads/DooMEd-32.webp",
+      "https://www.komstation.com/wp-content/uploads/DooMEd-34.webp",
+      "https://www.komstation.com/wp-content/uploads/DooMEd-33.webp",
+      "https://www.komstation.com/wp-content/uploads/DooMEd-29.webp"
+    ],
+    "icon": "icons/doomed.png"
+  },
+  "description": "DooMEd runs DOOM and DOOM II on the PSP. Both Freedoom campaigns and FreeDM come with the download.\n\nPut your WADs in ms0:/PSP/GAME/DooMEd/wads/. Choose Game in the launcher, select a campaign and press Start.\n\nPlay co-op or deathmatch with 2 to 4 players over ad-hoc Wi-Fi or the Internet.\n\nDooMEd supports 60 FPS interpolation, button remapping and MIDI music on the PSP's Media Engine.",
+  "website": "https://www.komstation.com/downloads/doomed/",
+  "source": "https://www.komstation.com/download/doomed/source",
+  "license": "GPL-2.0-or-later",
+  "languages": [
+    "en"
+  ]
+}
