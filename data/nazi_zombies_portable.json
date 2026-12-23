@@ -1,31 +1,33 @@
 {
   "name": "Nazi Zombies: Portable",
   "id": "nazi_zombies_portable",
-  "summary": "A zombie survival shooter.",
-  "author": "Jukki, Blubswillrule, Ju[s]tice",
+  "summary": "Call of Duty: Zombies demake.",
+  "author": "Blubswillrule, Ju[s]tice, Jukki, Biodude, Dr_Mabuse1981, Naievil, MotoLegacy, Derped_Crusader",
   "ai_used": false,
   "requires_additional_files": false,
   "category": "game",
   "releases": [
     {
-      "tag": "1.0 Demo",
-      "url": "https://archive.org/download/2011-05-15-nzppsp/nazi-zombies-portable-v1-PSP.zip",
-      "published_at": "2014-12-26",
-      "size": 27595799,
-      "sha256": "4a2af9380be26762df61a6bdd73b87d585e36cdb266e6d8e0eea9775ca65f1d3",
-      "eboot_md5": "4a0054ed0be9f93f362f29e0a03dbf73"
+      "tag": "2.0.0-indev",
+      "url": "https://github.com/nzp-team/nzportable/releases/download/nightly/nzportable-psp.zip",
+      "published_at": "2026-12-17",
+      "size": 73008413,
+      "sha256": "219f1cc26b6ab4c99af41c2321a7040b89cd2dff81a535aee2c0a57625754dd3",
+      "eboot_md5": "6711a178f407deccc34874f0e8bd9cee"
     }
   ],
   "tags": [
-    "ad-hoc support",
-    "PSP Genesis Competition 2011"
+    "ad-hoc support"
   ],
   "media": {
     "screenshots": [
-      "https://archive.org/download/2011-05-15-nzppsp/NAZI02642_00000.jpg"
+      "https://archive.org/download/nzportable.7z/NZPO01089_00001.jpg"
     ],
-    "icon": "icons/nazi_zombies_portable.png"
+    "icon": "icons/nazi_zombies_portable_reboot.png"
   },
-  "description": "Nazi Zombies: Portable Beta is a zombie survival shooter for the PlayStation Portable and any Windows machine. You start out at Round 1, where few zombies will come. After you kill the full wave of zombies, it will switch off to Round 2 where more zombies will come. The longer you survive, the harder it gets. You get points for rebuilding barricades, damaging zombies, knifing zombies, etc. The points can then be used to open doors, buy perks, buy weapons off the walls, and use the Mystery Box. The Mystery Box is a box where you pay 950 points in exchange for a random weapon, it ranges from a pistol to a killing machine. If your playing multiplayer, you use teamwork and tactics to survive the onslaught. Stick together to survive.",
-  "website": "https://www.moddb.com/games/nazi-zombies-portable"
+  "description": "A zombie survival shooter.\nYou start out at Round 1, where few zombies will come. After you kill the full wave of zombies, it will switch off to Round 2 where more zombies will come. The longer you survive, the harder it gets. You get points for rebuilding barricades, damaging zombies, knifing zombies, etc. The points can then be used to open doors, buy perks, buy weapons off the walls, and use the Mystery Box. The Mystery Box is a box where you pay 950 points in exchange for a random weapon, it ranges from a pistol to a killing machine. If your playing multiplayer, you use teamwork and tactics to survive the onslaught. Stick together to survive..\nCreated by: Blubswillrule: Coding, Models, GFX, Sounds, Music Ju[s]tice: Maps, Models, GFX Jukki: Coding Biodude: Sounds Dr_Mabuse1981: Sounds Naievil: Coding, NX Maintaining MotoLegacy: Coding, GFX, Music Derped_Crusader: Models, GFX",
+  "website": "https://nzp.gay",
+  "source": "https://github.com/nzp-team/nzportable",
+  "license": "GPL-2.0",
+  "scan_releases": true
 }
