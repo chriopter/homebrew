@@ -31,7 +31,7 @@ def archive(entries=None, icon=b""):
     out = io.BytesIO()
     with zipfile.ZipFile(out, "w") as zipped:
         for name, data in (entries or {"PSP/GAME/App/EBOOT.PBP": eboot}).items():
-            zipped.writestr(name, data)
+            zipped.writestr(zipfile.ZipInfo(name), data)
     return out.getvalue()
 
 
