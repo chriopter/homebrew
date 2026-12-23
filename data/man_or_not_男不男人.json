@@ -1,6 +1,6 @@
 {
   "name": "Man or Not [\u7537\u4e0d\u7537\u4eba\uff1f]",
-  "id": "man_or_not_\u7537\u4e0d\u7537\u4eba\uff1f",
+  "id": "man_or_not_\u7537\u4e0d\u7537\u4eba",
   "summary": "Homebrew game for PSP.",
   "author": "H March",
   "ai_used": false,
@@ -21,6 +21,6 @@
     "screenshots": [
       "https://archive.org/download/man_or_not/MAN_01068_00003.png"
     ],
-    "icon": "icons/man_or_not_\u7537\u4e0d\u7537\u4eba\uff1f.png"
+    "icon": "icons/man_or_not_\u7537\u4e0d\u7537\u4eba.png"
   }
 }
