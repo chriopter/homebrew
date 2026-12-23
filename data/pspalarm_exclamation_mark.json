@@ -1,6 +1,6 @@
 {
   "name": "PSPALARM!",
-  "id": "pspalarm!",
+  "id": "pspalarm_exclamation_mark",
   "summary": "Alarm clock plugin for PSP with sleep mode support.",
   "author": "CoD3r-D",
   "ai_used": false,
@@ -21,7 +21,7 @@
     "screenshots": [
       "https://archive.org/download/pspalarm.-7z_202104/PSPA01465_00000.jpg"
     ],
-    "icon": "icons/pspalarm!.png"
+    "icon": "icons/pspalarm_exclamation_mark.png"
   },
   "description": "Alarm clock plugin for PSP with sleep mode support. Plays a custom MP3 file and can be set up to just under 24 hours ahead, with a power-off mode; works on 1000, 2000 and 3000 models running custom firmware."
 }
