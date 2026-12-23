@@ -8,7 +8,7 @@
   "category": "game",
   "releases": [
     {
-      "tag": "2.0.0-indev",
+      "tag": "nightly",
       "url": "https://github.com/nzp-team/nzportable/releases/download/nightly/nzportable-psp.zip",
       "published_at": "2026-12-17",
       "size": 73008413,
