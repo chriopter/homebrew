@@ -31,7 +31,7 @@ def archive(entries=None, icon=b""):
     out = io.BytesIO()
     with zipfile.ZipFile(out, "w") as zipped:
         for name, data in (entries or {"PSP/GAME/App/EBOOT.PBP": eboot}).items():
-            zipped.writestr(name, data)
+            zipped.writestr(zipfile.ZipInfo(name), data)
     return out.getvalue()
 
 
@@ -274,15 +274,87 @@ class ScannerTests(unittest.TestCase):
         updated, _ = scanner.prepare(data=entry(), fetcher=get)
         self.assertEqual(updated, entry())
 
-    def test_known_asset_replacement_is_reported_without_blocking_updates(self):
-        with self.assertLogs(scanner.LOGGER, level="WARNING") as logs:
-            updated, _ = scanner.prepare(
-                data=entry(),
-                fetcher=network(items=[release(tag="v1.0"), release()]),
-            )
-        self.assertIn("known release asset changed", logs.output[0])
+    def test_replaced_asset_updates_the_release(self):
+        png = (ROOT / "resources" / "icons" / "pspdx.png").read_bytes()
+        content = archive(icon=png)
+        nightly = release(tag="v1.0", content=content)
+        get = network(items=[nightly], content=content)
+        updated, icon = scanner.prepare(data=entry(), fetcher=get)
+        self.assertEqual(
+            updated["releases"],
+            [
+                {
+                    "tag": "1.0",
+                    "url": entry()["releases"][0]["url"],
+                    "published_at": "2026-10-01",
+                    "size": len(content),
+                    "sha256": hashlib.sha256(content).hexdigest(),
+                    "eboot_md5": scanner.inspect_package(archive=content)[0],
+                    "changelog": "Release notes",
+                }
+            ],
+        )
+        self.assertEqual(icon, png)
+        self.assertEqual(scanner.prepare(data=updated, fetcher=get), (updated, None))
+
+    def test_replaced_older_asset_keeps_order_and_icon(self):
+        png = (ROOT / "resources" / "icons" / "pspdx.png").read_bytes()
+        content = archive(icon=png)
+        data = entry()
+        data["releases"].insert(
+            0,
+            {
+                "tag": "v2.0",
+                "published_at": "2026-10-01",
+                "url": "https://github.com/test/app/releases/download/v2.0/psp.zip",
+                "sha256": hashlib.sha256(content).hexdigest(),
+            },
+        )
+        older = release(tag="v1.0", date="2026-09-01T12:00:00Z", content=content)
+        updated, icon = scanner.prepare(
+            data=data,
+            fetcher=network(items=[release(content=content), older], content=content),
+        )
         self.assertEqual([r["tag"] for r in updated["releases"]], ["v2.0", "1.0"])
-        self.assertEqual(updated["releases"][1], entry()["releases"][0])
+        self.assertEqual(
+            updated["releases"][1]["sha256"], hashlib.sha256(content).hexdigest()
+        )
+        self.assertIsNone(icon)
+
+    def test_replaced_asset_and_new_release_are_both_recorded(self):
+        old = release(tag="v1.0", date="2026-09-01T12:00:00Z")
+        updated, _ = scanner.prepare(
+            data=entry(), fetcher=network(items=[old, release()])
+        )
+        self.assertEqual([r["tag"] for r in updated["releases"]], ["v2.0", "1.0"])
+        self.assertNotEqual(updated["releases"][1], entry()["releases"][0])
+
+    def test_invalid_replacement_keeps_the_existing_release(self):
+        content = b"not a zip"
+        with self.assertLogs(scanner.LOGGER, level="WARNING"):
+            updated, icon = scanner.prepare(
+                data=entry(),
+                fetcher=network(
+                    items=[release(tag="v1.0", content=content)], content=content
+                ),
+            )
+        self.assertEqual((updated, icon), (entry(), None))
+
+    def test_asset_at_another_url_or_without_digest_is_left_alone(self):
+        other = release(tag="v1.0", name="other-psp.zip")
+        plain = release(tag="v1.0")
+        plain["assets"][0]["digest"] = None
+
+        for item in [other, plain]:
+
+            def get(url):
+                self.assertIn("api.github.com", url)
+                return json.dumps([item]).encode()
+
+            with self.subTest(name=item["assets"][0]["name"]):
+                self.assertEqual(
+                    scanner.prepare(data=entry(), fetcher=get), (entry(), None)
+                )
 
     def test_drafts_and_prereleases_are_ignored(self):
         draft, preview = release(), release(tag="v3.0")

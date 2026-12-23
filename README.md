@@ -111,6 +111,7 @@ daily scan -> changes? -> build check -> commit + push -> website build -> deplo
 
 - **Checks:** download size, SHA-256 when GitHub supplies it, ZIP paths and CRCs,
   one EBOOT with a valid PBP header. Records ZIP SHA-256 and EBOOT MD5.
+- **Replaced ZIPs:** same tag and URL, new GitHub digest → the release is updated.
 - **History:** keeps existing releases; `v1.0` and `1.0` count as one.
 - **Skipped:** missing or ambiguous ZIPs and invalid packages; reason in the log.
 - **Errors:** network or download verification fails → entry unchanged; run fails.
@@ -126,7 +127,7 @@ python -m unittest discover -s tests -v
 [`scan-releases.py`](scan-releases.py) · [daily workflow](.github/workflows/scan-releases.yml)
 
 Requires push access to `main`. `GITHUB_TOKEN` raises the API rate limit.
-Known ZIPs are not downloaded again; differing GitHub digests are reported.
+Known ZIPs are only downloaded again when the GitHub digest differs.
 
 </details>
 

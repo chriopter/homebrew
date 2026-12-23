@@ -201,8 +201,7 @@ def release_record(repo, release, asset, fetcher):
     return record, icon
 
 
-def check_known_asset(repo, release, existing):
-    # A replacement needs manual review, but must not block newer releases.
+def replaced_asset(release, existing):
     for asset in release["assets"]:
         if asset["browser_download_url"] != existing["url"]:
             continue
@@ -212,11 +211,8 @@ def check_known_asset(repo, release, existing):
             and existing.get("sha256")
             and digest != "sha256:" + existing["sha256"]
         ):
-            LOGGER.warning(
-                "%s %s: known release asset changed; kept existing record",
-                repo,
-                release["tag_name"],
-            )
+            return asset
+    return None
 
 
 def prepare(data, fetcher):
@@ -229,40 +225,47 @@ def prepare(data, fetcher):
     known = {tag_key(tag=r["tag"]): r for r in existing}
     # Optional: read the repo's .pspdx here for release selection or metadata updates.
     remote = fetch_releases(repo=repo, fetcher=fetcher)
-    added, icon = [], None
+    added, replaced, icon = [], {}, None
     latest_date = max((r["published_at"] for r in existing), default="")
     newest_seen = False
     for release in remote:
         key = tag_key(tag=release["tag_name"])
-        if key in known:
-            newest_seen = True
-            check_known_asset(repo=repo, release=release, existing=known[key])
-            continue
-        asset = select_asset(release=release)
-        if asset is None:
-            LOGGER.warning(
-                "%s %s: no unique ZIP asset, skipped", repo, release["tag_name"]
-            )
-            continue
+        is_known = key in known
+        if is_known:
+            asset = replaced_asset(release=release, existing=known[key])
+            if asset is None:
+                newest_seen = True
+                continue
+        else:
+            asset = select_asset(release=release)
+            if asset is None:
+                LOGGER.warning(
+                    "%s %s: no unique ZIP asset, skipped", repo, release["tag_name"]
+                )
+                continue
         try:
             record, new_icon = release_record(
                 repo=repo, release=release, asset=asset, fetcher=fetcher
             )
         except PackageError as error:
             LOGGER.warning("%s %s: %s, skipped", repo, release["tag_name"], error)
+            newest_seen = newest_seen or is_known
             continue
         if not newest_seen and record["published_at"] >= latest_date:
             icon = new_icon or None
         newest_seen = True
-        added.append(record)
-        known[key] = record
+        if is_known:
+            replaced[key] = {**known[key], **record, "tag": known[key]["tag"]}
+        else:
+            added.append(record)
+            known[key] = record
     updated = copy.deepcopy(data)
-    if added:
+    if added or replaced:
         # Dates in this database have no time of day. Use GitHub's full
         # timestamp order to keep same-day backfills behind newer releases.
         order = {tag_key(tag=r["tag_name"]): index for index, r in enumerate(remote)}
         updated["releases"] = sorted(
-            added + existing,
+            added + [replaced.get(tag_key(tag=r["tag"]), r) for r in existing],
             key=lambda r: (
                 r["published_at"],
                 -order.get(tag_key(tag=r["tag"]), len(remote)),
