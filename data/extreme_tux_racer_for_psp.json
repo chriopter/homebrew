@@ -24,5 +24,6 @@
     "icon": "icons/extreme_tux_racer_for_psp.png"
   },
   "source": "https://github.com/chriopter/psp-tuxracer",
-  "license": "GPL-2.0"
+  "license": "GPL-2.0",
+  "scan_releases": true
 }

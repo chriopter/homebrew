@@ -213,7 +213,7 @@ def create_binary_catalog(homebrew_list: list[Homebrew]) -> None:
 
 
 def create_pages(homebrew_list: list[Homebrew]) -> None:
-    env = jinja2.Environment(loader=jinja2.FileSystemLoader(TEMPLATE_DIR))
+    env = jinja2.Environment(loader=jinja2.FileSystemLoader(TEMPLATE_DIR), autoescape=True)
 
     index_file_name = "index.html"
     index_template = env.get_template(index_file_name)

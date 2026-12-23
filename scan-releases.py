@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Refresh opted-in database entries from GitHub releases or a hosted .pspdx.
 
-Only releases and, when a newer package supplies one, the icon are changed.
+Releases, the icon of a newer package and, for a GitHub repository with a
+.pspdx in its root, the metadata that file states are changed.
 Each entry is prepared completely before writing; failures leave it intact.
 """
 
@@ -17,6 +18,7 @@ import os
 import re
 import stat
 import tempfile
+import urllib.error
 import urllib.parse
 import urllib.request
 import zipfile
@@ -32,6 +34,15 @@ MAX_EBOOT = 64 * 1024 * 1024
 MAX_ICON = 2 * 1024 * 1024
 MAX_PSPDX = 64 * 1024
 PSPDX_SCHEMA = "https://chriopter.github.io/pspdx/schema/pspdx-v1.json"
+# What a .pspdx says about an app, with the longest text its schema allows.
+PSPDX_TEXTS = {
+    "name": 40,
+    "summary": 60,
+    "author": 60,
+    "license": 60,
+    "description": 2500,
+}
+PSPDX_CATEGORIES = {"game": "game", "emulator": "emulator", "app": "application"}
 
 
 class ScanError(ValueError):
@@ -223,7 +234,6 @@ def prepare(data, fetcher):
     if not isinstance(existing, list):
         raise ScanError("releases must be a list")
     known = {tag_key(tag=r["tag"]): r for r in existing}
-    # Optional: read the repo's .pspdx here for release selection or metadata updates.
     remote = fetch_releases(repo=repo, fetcher=fetcher)
     added, replaced, icon = [], {}, None
     latest_date = max((r["published_at"] for r in existing), default="")
@@ -315,6 +325,58 @@ def prepare_pspdx(data, fetcher):
     return updated, icon or None
 
 
+def read_metadata(info, repo):
+    if not isinstance(info, dict) or info.get("schema") != PSPDX_SCHEMA:
+        raise ScanError("unknown .pspdx schema")
+    if repository(source=info.get("source")).casefold() != repo.casefold():
+        raise ScanError("source names another repository")
+    if info.get("type", "homebrew") != "homebrew":
+        # The database has no plugins: how to install one is not what its
+        # entry, a setup program for example, is about.
+        return {}
+    result = {}
+    for field, limit in PSPDX_TEXTS.items():
+        if field not in info:
+            continue
+        text = info[field]
+        if not isinstance(text, str) or not text.strip() or len(text) > limit:
+            raise ScanError(f"invalid {field}")
+        if any(ord(c) < 32 and (c != "\n" or field != "description") for c in text):
+            raise ScanError(f"control character in {field}")
+        result[field] = text
+    if "languages" in info:
+        languages = info["languages"]
+        if not isinstance(languages, list) or not all(
+            isinstance(code, str) and re.fullmatch(r"[a-z]{2,3}(-[a-z0-9]{2,8})?", code)
+            for code in languages
+        ):
+            raise ScanError("invalid languages")
+        result["languages"] = languages
+    # demo and free-form categories have no counterpart here.
+    if info.get("category") in PSPDX_CATEGORIES:
+        result["category"] = PSPDX_CATEGORIES[info["category"]]
+    return result
+
+
+def fetch_metadata(data, fetcher):
+    """What the .pspdx in the root of the GitHub repository says, if any."""
+    repo = repository(source=data["source"])
+    try:
+        content = fetcher(f"https://raw.githubusercontent.com/{repo}/HEAD/.pspdx")
+    except urllib.error.HTTPError as error:
+        if error.code == 404:
+            return {}
+        raise
+    try:
+        if len(content) > MAX_PSPDX:
+            raise ScanError("too large")
+        return read_metadata(info=json.loads(content), repo=repo)
+    except (ValueError, TypeError) as error:
+        # A mistake in the file must not hold back releases.
+        LOGGER.warning("%s .pspdx: %s, metadata kept", repo, error)
+        return {}
+
+
 def atomic_write(path, content):
     path.parent.mkdir(parents=True, exist_ok=True)
     name = None
@@ -339,6 +401,8 @@ def scan(root, fetcher=fetch, dry_run=False):
             if not flag:
                 continue
             updated, icon = prepare(data=data, fetcher=fetcher)
+            if "pspdx" not in data:
+                updated.update(fetch_metadata(data=data, fetcher=fetcher))
             if updated == data:
                 continue
             icon_path = None
@@ -353,9 +417,14 @@ def scan(root, fetcher=fetch, dry_run=False):
                 atomic_write(path=path, content=content)
             changed += 1
             LOGGER.info(
-                "%s: %d releases added or updated",
+                "%s: %d releases added or updated%s",
                 path.name,
                 sum(r not in data["releases"] for r in updated["releases"]),
+                "".join(
+                    f", {key}"
+                    for key in updated
+                    if key not in {"releases", "media"} and updated[key] != data.get(key)
+                ),
             )
         except (
             ValueError,

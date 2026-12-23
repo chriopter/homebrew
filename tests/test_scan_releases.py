@@ -6,6 +6,7 @@ import io
 import json
 import tempfile
 import unittest
+import urllib.error
 import urllib.request
 import zipfile
 from pathlib import Path
@@ -642,6 +643,97 @@ class ScannerTests(unittest.TestCase):
         self.assertEqual(
             model.to_dict(include_ci=True)["pspdx"], hosted_entry()["pspdx"]
         )
+
+    def scan_with_pspdx(self, info, items=None):
+        """The entry after a scan of a repository with this .pspdx."""
+
+        def get(url):
+            if url == "https://raw.githubusercontent.com/test/app/HEAD/.pspdx":
+                if info is None:
+                    raise urllib.error.HTTPError(url, 404, "Not Found", {}, None)
+                return json.dumps(info).encode()
+            return network(items=items or [])(url)
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "data").mkdir()
+            path = root / "data" / "app.json"
+            path.write_text(json.dumps(entry()))
+            result = scanner.scan(root=root, fetcher=get)
+            updated = json.loads(path.read_text())
+            self.assertEqual(scanner.scan(root=root, fetcher=get), (0, []))
+            return result, updated
+
+    def test_metadata_comes_from_the_repository_pspdx(self):
+        stated = {
+            "name": "App 2",
+            "summary": "From the repository",
+            "description": "Line one\nLine two",
+            "author": "Somebody",
+            "license": "MIT",
+            "languages": ["en", "pt-br"],
+        }
+        info = {
+            "schema": scanner.PSPDX_SCHEMA,
+            "source": "https://github.com/Test/App",
+            "category": "game",
+            "installdir": "PSP/GAME/App",
+            **stated,
+        }
+        result, updated = self.scan_with_pspdx(info=info)
+        self.assertEqual(result, (1, []))
+        self.assertEqual(updated, {**entry(), **stated, "category": "game"})
+        get_homebrew_from_json_data(id="app", data=updated)
+
+    def test_fields_the_pspdx_leaves_out_are_kept(self):
+        info = {
+            "schema": scanner.PSPDX_SCHEMA,
+            "source": "https://github.com/test/app",
+            "name": "App 2",
+            "category": "demo",
+        }
+        _, updated = self.scan_with_pspdx(info=info)
+        self.assertEqual(updated, {**entry(), "name": "App 2"})
+
+    def test_repository_without_pspdx_or_with_a_plugin_keeps_its_metadata(self):
+        plugin = {
+            "schema": scanner.PSPDX_SCHEMA,
+            "source": "https://github.com/test/app",
+            "name": "Plugin",
+            "type": "plugin",
+        }
+        for info in [None, plugin]:
+            with self.subTest(info=info):
+                self.assertEqual(self.scan_with_pspdx(info=info), ((0, []), entry()))
+
+    def test_invalid_pspdx_does_not_hold_back_releases(self):
+        good = {
+            "schema": scanner.PSPDX_SCHEMA,
+            "source": "https://github.com/test/app",
+            "name": "App 2",
+        }
+        for change in [
+            {"schema": "https://example.org/other.json"},
+            {"source": "https://github.com/test/other"},
+            {"source": None},
+            {"name": ""},
+            {"name": 2},
+            {"summary": "x" * 61},
+            {"summary": "two\nlines"},
+            {"languages": "en"},
+            {"languages": ["English"]},
+            {"description": "x" * scanner.MAX_PSPDX},
+        ]:
+            with (
+                self.subTest(change=str(change)[:80]),
+                self.assertLogs(scanner.LOGGER, level="WARNING"),
+            ):
+                result, updated = self.scan_with_pspdx(
+                    info={**good, **change}, items=[release()]
+                )
+                self.assertEqual(result, (1, []))
+                self.assertEqual(len(updated["releases"]), 2)
+                self.assertEqual(updated["name"], "App")
 
 
 if __name__ == "__main__":

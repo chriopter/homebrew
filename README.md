@@ -97,7 +97,10 @@ After creating the file, run the `add-resources-and-info.py` script once. This w
 - **Outside GitHub:** `"pspdx"` holds the HTTPS URL of a [`.pspdx`](https://chriopter.github.io/pspdx/#pspdx-v1)
   with a `release`. Its ZIP must be on the same host. It replaces the listed release when the tag changes.
 - **Daily:** add stable releases, checksums and the latest icon.
-- **Metadata:** unchanged; drafts and prereleases are skipped.
+- **Metadata:** a GitHub repo with a [`.pspdx`](https://chriopter.github.io/pspdx/#pspdx-v1) in its root
+  keeps its own: `name`, `summary`, `description`, `author`, `license`, `languages` and `category`
+  (`app` is `application` here) are taken from it when it states them. Everything else stays as it is in `data/`.
+- **Skipped:** drafts and prereleases.
 - **ZIP:** one ZIP, or exactly one with `psp` in its name.
   Missing or ambiguous ZIPs are skipped.
 
