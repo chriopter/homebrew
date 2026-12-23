@@ -2,6 +2,7 @@
 
 import os
 import json
+import re
 import time
 from dataclasses import dataclass
 import xml.etree.ElementTree as ET
@@ -95,6 +96,7 @@ def convert_name_to_identifier(name: str) -> str:
   identifier = identifier.replace(" ", "_")
   identifier = identifier.replace(":", "")
   identifier = identifier.replace("/", "_")
+  identifier = re.sub(r"[\[\]\?\!\*\"\'\<\>]", "", identifier)
 
   return identifier
 

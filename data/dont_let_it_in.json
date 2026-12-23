@@ -1,0 +1,30 @@
+{
+  "name": "Don't Let It In!",
+  "id": "dont_let_it_in",
+  "summary": "Horror visual novel about a stormy night of studying for PSP.",
+  "author": "Nathan Bourgeois (IridescentRose)",
+  "ai_used": false,
+  "requires_additional_files": false,
+  "category": "game",
+  "releases": [
+    {
+      "tag": "20200101",
+      "url": "https://archive.org/download/halloween-game.-7z/Halloween-Game.zip",
+      "published_at": "2020-01-01",
+      "size": 52565880,
+      "sha256": "c3f76173411dbf8f8554a58db38c1fcc1739619ccb01e305ac2ba31b0c663b27",
+      "eboot_md5": "ad1db0a679fa5ff16600fda913927d7d"
+    }
+  ],
+  "tags": [
+    "2020 PSP Halloween Game Jam"
+  ],
+  "media": {
+    "screenshots": [
+      "https://archive.org/download/halloween-game.-7z/HALL01350_00000.jpg"
+    ],
+    "icon": "icons/dont_let_it_in.png"
+  },
+  "description": "You're studying for your final exams one late night. Suddenly a burst of thunder claps and the rain pours down, and you can hear the sound of something scratching at the windows... Quickly now, you must close the windows, or else the beast will arrive. But you know that in this infinite hell, eventually you will fall.",
+  "website": "https://iridescentrose1337.itch.io/dont-let-it-in"
+}

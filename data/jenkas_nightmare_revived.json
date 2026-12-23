@@ -1,0 +1,26 @@
+{
+  "name": "Jenka's Nightmare Revived",
+  "id": "jenkas_nightmare_revived",
+  "summary": "PSP port of a Cave Story mod.",
+  "author": "Andwhy",
+  "ai_used": false,
+  "requires_additional_files": false,
+  "category": "game",
+  "releases": [
+    {
+      "tag": "20120316",
+      "url": "https://archive.org/download/jnrevivedpsp_r1.7z/jnrevivedpsp_r1.zip",
+      "published_at": "2012-03-16",
+      "size": 2066649,
+      "sha256": "7d543718e346dc89838997a903a0bdfd9ca034f0cea413b527a16a241948e4d3",
+      "eboot_md5": "1d8306aa1b26ae22799cb8835d254db9"
+    }
+  ],
+  "tags": [],
+  "media": {
+    "screenshots": [
+      "https://archive.org/download/jnrevivedpsp_r1.7z/JNRE01570_00000.jpg"
+    ],
+    "icon": "icons/jenkas_nightmare_revived.png"
+  }
+}

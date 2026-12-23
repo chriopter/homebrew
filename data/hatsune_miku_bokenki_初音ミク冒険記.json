@@ -1,0 +1,28 @@
+{
+  "name": "Hatsune Miku Bokenki [\u521d\u97f3\u30df\u30af\u5192\u967a\u8a18]",
+  "id": "hatsune_miku_bokenki_\u521d\u97f3\u30df\u30af\u5192\u967a\u8a18",
+  "summary": "Fan game for PSP.",
+  "author": "Kage3",
+  "ai_used": false,
+  "requires_additional_files": false,
+  "category": "game",
+  "releases": [
+    {
+      "tag": "20120218",
+      "url": "https://archive.org/download/hatsune-miku-bokenki.-7z/Hatsune%20Miku%20Bokenki.zip",
+      "published_at": "2012-02-18",
+      "size": 25166775,
+      "sha256": "59ad95d9891eb7f7f74c7ba1bfd9ee7c835d2609957d66e7be7e477582375972",
+      "eboot_md5": "146187146d332a04f09b607a2e37c0e4"
+    }
+  ],
+  "tags": [],
+  "media": {
+    "screenshots": [
+      "https://archive.org/download/hatsune-miku-bokenki.-7z/pic_0004.png"
+    ],
+    "icon": "icons/hatsune_miku_bokenki_\u521d\u97f3\u30df\u30af\u5192\u967a\u8a18.png"
+  },
+  "description": "Adventure RPG for PSP starring Hatsune Miku, with equippable armor and boots. A PC version also exists.",
+  "website": "https://kage3.cocolog-nifty.com/blog/pspHatuneMikuBoukenki.html"
+}

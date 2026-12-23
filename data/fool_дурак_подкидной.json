@@ -1,0 +1,28 @@
+{
+  "name": "Fool [\u0414\u0443\u0440\u0430\u043a \u043f\u043e\u0434\u043a\u0438\u0434\u043d\u043e\u0439]",
+  "id": "fool_\u0434\u0443\u0440\u0430\u043a_\u043f\u043e\u0434\u043a\u0438\u0434\u043d\u043e\u0439",
+  "summary": "Homebrew card game for PSP.",
+  "author": "\u0414\u043c\u0438\u0442\u0440\u0438\u0439 \u0422\u0440\u0443\u043d\u043e\u0432 (da-nie)",
+  "ai_used": false,
+  "requires_additional_files": false,
+  "category": "game",
+  "releases": [
+    {
+      "tag": "20080923",
+      "url": "https://archive.org/download/fool.-7z/psp_fool.zip",
+      "published_at": "2008-09-23",
+      "size": 594327,
+      "sha256": "ff74dc6572f78e7e55a5aea627eb091fa48535854db238300ffcc1f2cfa8742c",
+      "eboot_md5": "e671a84c0878154791b9823be2482251"
+    }
+  ],
+  "tags": [],
+  "media": {
+    "screenshots": [
+      "https://archive.org/download/fool.-7z/FOOL00400_00001.png"
+    ],
+    "icon": "icons/fool_\u0434\u0443\u0440\u0430\u043a_\u043f\u043e\u0434\u043a\u0438\u0434\u043d\u043e\u0439.png"
+  },
+  "description": "Russian card game Durak (podkidnoy) for PSP, played against the PSP, in Russian.",
+  "source": "https://github.com/da-nie/PSPFool"
+}

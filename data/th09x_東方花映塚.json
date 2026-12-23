@@ -1,0 +1,27 @@
+{
+  "name": "TH09x [\u6771\u65b9\u82b1\u6620\u585a]",
+  "id": "th09x_\u6771\u65b9\u82b1\u6620\u585a",
+  "summary": "Touhou Project fan game for PSP.",
+  "author": "h5nc",
+  "ai_used": false,
+  "requires_additional_files": false,
+  "category": "game",
+  "releases": [
+    {
+      "tag": "20100424",
+      "url": "https://archive.org/download/th-09x/Th09x.zip",
+      "published_at": "2010-04-24",
+      "size": 9377858,
+      "sha256": "9ece47c652e1c20541d4a1307d37e22c208f44b002a44bef7601628f2572f18a",
+      "eboot_md5": "215a76140b24852f3b51300b008954b5"
+    }
+  ],
+  "tags": [],
+  "media": {
+    "screenshots": [
+      "https://archive.org/download/th-09x/TH0900413_00002.png"
+    ],
+    "icon": "icons/th09x_\u6771\u65b9\u82b1\u6620\u585a.png"
+  },
+  "description": "Port of the Touhou game Phantasmagoria of Flower View for PSP. You must own the original game files, and it needs custom firmware such as 5.50 Gen."
+}

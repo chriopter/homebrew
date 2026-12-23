@@ -1,0 +1,26 @@
+{
+  "name": "Grant's Dungeons and Dragons Tools",
+  "id": "grants_dungeons_and_dragons_tools",
+  "summary": "Homebrew app for PSP.",
+  "author": "Grant",
+  "ai_used": false,
+  "requires_additional_files": false,
+  "category": "application",
+  "releases": [
+    {
+      "tag": "20071115",
+      "url": "https://archive.org/download/dn-dtools.-7z/DnDTools.zip",
+      "published_at": "2007-11-15",
+      "size": 1064593,
+      "sha256": "e5801d568ce1f8df09c9b1e12633cf4f3ff10dcfe3cc3105009fc727696e2c02",
+      "eboot_md5": "edc1979f2518d354672b5e6eba0991a6"
+    }
+  ],
+  "tags": [],
+  "media": {
+    "screenshots": [
+      "https://archive.org/download/dn-dtools.-7z/DNDT00775_00001.jpg"
+    ],
+    "icon": "icons/grants_dungeons_and_dragons_tools.png"
+  }
+}

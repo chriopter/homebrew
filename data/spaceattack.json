@@ -1,0 +1,26 @@
+{
+  "name": "SpaceAttack!",
+  "id": "spaceattack",
+  "summary": "Homebrew game for PSP.",
+  "author": "phacergei",
+  "ai_used": false,
+  "requires_additional_files": false,
+  "category": "game",
+  "releases": [
+    {
+      "tag": "20060729",
+      "url": "https://archive.org/download/space-attack-psp.-7z/SpaceAttackPSP.zip",
+      "published_at": "2006-07-29",
+      "size": 598578,
+      "sha256": "7eee05090e257dedb9687fc07b64c33ac59df61c6615d91f110f12011408f09c",
+      "eboot_md5": "e2818e55412bd4c684cd5acfb2577564"
+    }
+  ],
+  "tags": [],
+  "media": {
+    "screenshots": [
+      "https://archive.org/download/space-attack-psp.-7z/__SC01691_00000.jpg"
+    ],
+    "icon": "icons/spaceattack.png"
+  }
+}

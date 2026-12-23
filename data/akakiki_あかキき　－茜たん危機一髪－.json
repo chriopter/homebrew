@@ -1,0 +1,27 @@
+{
+  "name": "Akakiki [\u3042\u304b\u30ad\u304d\u3000\uff0d\u831c\u305f\u3093\u5371\u6a5f\u4e00\u9aea\uff0d]",
+  "id": "akakiki_\u3042\u304b\u30ad\u304d\u3000\uff0d\u831c\u305f\u3093\u5371\u6a5f\u4e00\u9aea\uff0d",
+  "summary": "Port of a 2002 platform game for PSP.",
+  "author": "RuputerFan\uff08\u540c\u4eba\u30b5\u30fc\u30af\u30eb\u300cSYGNAS\u300d\uff09",
+  "ai_used": false,
+  "requires_additional_files": false,
+  "category": "game",
+  "releases": [
+    {
+      "tag": "20060527",
+      "url": "https://archive.org/download/akakiki_psp.7z/akakiki_psp.zip",
+      "published_at": "2006-05-27",
+      "size": 36269662,
+      "sha256": "3e714081838fecac74af75b049303ac0b08b6dcbb87294e0e2113f0554507720",
+      "eboot_md5": "7a9563d7953047f72dcd6707b81fbd22"
+    }
+  ],
+  "tags": [],
+  "media": {
+    "screenshots": [
+      "https://archive.org/download/akakiki_psp.7z/AKAK01159_00001.png"
+    ],
+    "icon": "icons/akakiki_\u3042\u304b\u30ad\u304d\u3000\uff0d\u831c\u305f\u3093\u5371\u6a5f\u4e00\u9aea\uff0d.png"
+  },
+  "description": "\"Akakiki - Akane-tan Kiki Ippatsu\" is a platform game. Initially released commercially in 2002, it was ported by the developer to PSP as a free homebrew game in 2006."
+}

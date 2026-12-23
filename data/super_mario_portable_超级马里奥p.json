@@ -1,0 +1,26 @@
+{
+  "name": "Super Mario Portable [\u8d85\u7ea7\u9a6c\u91cc\u5965P]",
+  "id": "super_mario_portable_\u8d85\u7ea7\u9a6c\u91cc\u5965p",
+  "summary": "Platform game for PSP.",
+  "author": "Topoc, w_b_b_w",
+  "ai_used": false,
+  "requires_additional_files": false,
+  "category": "game",
+  "releases": [
+    {
+      "tag": "20060101",
+      "url": "https://archive.org/download/super-mario-p-demo-0310.7z/Super_MARIO_P_DEMO_0310.zip",
+      "published_at": "2006-01-01",
+      "size": 9232023,
+      "sha256": "37970387e9ed72ce3f5311e46036cef9743bb1b55009c545e1fd8c385d2bdaf4",
+      "eboot_md5": "29502e841521033a0ca45bb1288fee5d"
+    }
+  ],
+  "tags": [],
+  "media": {
+    "screenshots": [
+      "https://archive.org/download/super-mario-p-demo-0310.7z/MARI00376_00000.jpg"
+    ],
+    "icon": "icons/super_mario_portable_\u8d85\u7ea7\u9a6c\u91cc\u5965p.png"
+  }
+}

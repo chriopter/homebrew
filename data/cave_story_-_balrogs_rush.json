@@ -1,0 +1,26 @@
+{
+  "name": "Cave Story - Balrog's Rush",
+  "id": "cave_story_-_balrogs_rush",
+  "summary": "PSP port of a Cave Story mod.",
+  "author": "Andwhy",
+  "ai_used": false,
+  "requires_additional_files": false,
+  "category": "game",
+  "releases": [
+    {
+      "tag": "20100712",
+      "url": "https://archive.org/download/balrogrush.7z/balrogrush.zip",
+      "published_at": "2010-07-12",
+      "size": 1786335,
+      "sha256": "c9d48c5f3b050ec94b4121f89db19410d2b655a920eee15e3ce2fadae57d4f1f",
+      "eboot_md5": "42415c2b9dff8808e7240966022bc99f"
+    }
+  ],
+  "tags": [],
+  "media": {
+    "screenshots": [
+      "https://archive.org/download/balrogrush.7z/BALR01081_00000.jpg"
+    ],
+    "icon": "icons/cave_story_-_balrogs_rush.png"
+  }
+}

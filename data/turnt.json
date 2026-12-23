@@ -1,0 +1,26 @@
+{
+  "name": "Turn!t",
+  "id": "turnt",
+  "summary": "Button-pressing game.",
+  "author": "Preyker",
+  "ai_used": false,
+  "requires_additional_files": false,
+  "category": "game",
+  "releases": [
+    {
+      "tag": "20080828",
+      "url": "https://archive.org/download/turntby-preyker.-7z/TurntbyPreyker.zip",
+      "published_at": "2008-08-28",
+      "size": 2163547,
+      "sha256": "b0e462bf23da9ed36d1aebf90c48d05c8ee515c82fb1211b48c982ef2a946849",
+      "eboot_md5": "eab060bb920b2e90c23ae0031413a729"
+    }
+  ],
+  "tags": [],
+  "media": {
+    "screenshots": [
+      "https://archive.org/download/turntby-preyker.-7z/TURN01498_00000.png"
+    ],
+    "icon": "icons/turnt.png"
+  }
+}

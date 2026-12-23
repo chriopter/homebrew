@@ -1,0 +1,29 @@
+{
+  "name": "Hello! Aprende Ingl\u00e9s",
+  "id": "hello_aprende_ingl\u00e9s",
+  "summary": "Language learning app for PSP.",
+  "author": "Dark_Zeus",
+  "ai_used": false,
+  "requires_additional_files": false,
+  "category": "application",
+  "releases": [
+    {
+      "tag": "20090101",
+      "url": "https://archive.org/download/hello.-7z/Hello%21.zip",
+      "published_at": "2009-01-01",
+      "size": 2366304,
+      "sha256": "a2a5255202261b4c0d407d2217f9416c2fed4b15e08767a3e832c379ab1b7976",
+      "eboot_md5": "617cafbd6fc4dcccf665f341c7f51ecf"
+    }
+  ],
+  "tags": [
+    "Concurso TodoPSP (2008)"
+  ],
+  "media": {
+    "screenshots": [
+      "https://archive.org/download/hello.-7z/HELL00533_00000.jpg"
+    ],
+    "icon": "icons/hello_aprende_ingl\u00e9s.png"
+  },
+  "description": "English learning application for PSP covering basic verbs and vocabulary. It is in Spanish."
+}

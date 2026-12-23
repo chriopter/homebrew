@@ -1,0 +1,27 @@
+{
+  "name": "GO!Pod",
+  "id": "gopod",
+  "summary": "Music player for PSP.",
+  "author": "mipf",
+  "ai_used": false,
+  "requires_additional_files": false,
+  "category": "application",
+  "releases": [
+    {
+      "tag": "20100101",
+      "url": "https://archive.org/download/gopod.-7z/GOPod.zip",
+      "published_at": "2010-01-01",
+      "size": 1331181,
+      "sha256": "918e171758c83548a71c4a77096ee18c70372f0bb08ae40608a96fed8b0bf036",
+      "eboot_md5": "352b8f2c7c0593e3f64c095ef4d0d820"
+    }
+  ],
+  "tags": [],
+  "media": {
+    "screenshots": [
+      "https://archive.org/download/gopod.-7z/pic_0000.png"
+    ],
+    "icon": "icons/gopod.png"
+  },
+  "description": "Music player for PSP, a reskin of LightMP3 styled after Sony's own GO! applications. It keeps all LightMP3 features."
+}

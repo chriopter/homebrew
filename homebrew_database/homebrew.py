@@ -58,9 +58,13 @@ class Homebrew:
     releases: list[Release] = field(default_factory=list)
     tags: list[str] = field(default_factory=list)
     languages: list[str] = field(default_factory=list)
-    icon: str = None
+    icon: str | None = None
     # CI controls must survive add-resources-and-info.py's JSON round trip.
     scan_releases: bool | None = None
+
+    def __post_init__(self):
+        if any(char in self.id for char in ["[" , "]", "?", "!", "*", "\"", "'", "<", ">"]):
+            raise HomebrewProcessingException(f"Invalid character in id: {self.id}")
 
     def __gt__(self, other: 'Homebrew') -> bool:
         self_last_release = self.get_last_release()

@@ -1,0 +1,26 @@
+{
+  "name": "Tetris [Fenix Interpreter PSP]",
+  "id": "tetris_fenix_interpreter_psp",
+  "summary": "Version of the game by Moogster, running as a demonstration of the PSP port of the Fenix Interpreter.",
+  "author": "DCelso",
+  "ai_used": false,
+  "requires_additional_files": false,
+  "category": "game",
+  "releases": [
+    {
+      "tag": "20110308",
+      "url": "https://archive.org/download/tetrisfxi.7z/tetrisfxi.zip",
+      "published_at": "2011-03-08",
+      "size": 627697,
+      "sha256": "b2a7264ae7bcbd9a87781e0415d854f177ac6843db9c6500b3516e9b45fade8b",
+      "eboot_md5": "6d53062154b01a974e8b600e62d13419"
+    }
+  ],
+  "tags": [],
+  "media": {
+    "screenshots": [
+      "https://archive.org/download/tetrisfxi.7z/TETR00994_00000.png"
+    ],
+    "icon": "icons/tetris_fenix_interpreter_psp.png"
+  }
+}

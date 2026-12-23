@@ -1,0 +1,26 @@
+{
+  "name": "InfinityCat PSP M.U.G.E.N. [\u7121\u9650\u732b]",
+  "id": "infinitycat_psp_m.u.g.e.n._\u7121\u9650\u732b",
+  "summary": "PSP version of Mugen, the beat 'em up engine.",
+  "author": "SofiyaCat",
+  "ai_used": false,
+  "requires_additional_files": false,
+  "category": "game",
+  "releases": [
+    {
+      "tag": "20061231",
+      "url": "https://archive.org/download/psp-m.-u.-g.-e.-n.-inf-cat.-7z/PSP%20M.U.G.E.N.%20%28InfCat%29.zip",
+      "published_at": "2006-12-31",
+      "size": 32897698,
+      "sha256": "eb0bf19442135a749469b03536bfdc254bf1ad36e7bd89619e8ae03f301f71db",
+      "eboot_md5": "1a8b466d2cb39b4fabf09b58b9c33a6f"
+    }
+  ],
+  "tags": [],
+  "media": {
+    "screenshots": [
+      "https://archive.org/download/psp-m.-u.-g.-e.-n.-inf-cat.-7z/pic_0000.png"
+    ],
+    "icon": "icons/infinitycat_psp_m.u.g.e.n._\u7121\u9650\u732b.png"
+  }
+}

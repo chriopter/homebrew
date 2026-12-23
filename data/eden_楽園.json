@@ -1,0 +1,30 @@
+{
+  "name": "Eden [\u697d\u5712]",
+  "id": "eden_\u697d\u5712",
+  "summary": "Japanese visual novel for PSP, originally released at Comiket in 2005.",
+  "author": "Project EDEN \u5236\u4f5c\u59d4\u54e1\u4f1a",
+  "ai_used": false,
+  "requires_additional_files": false,
+  "category": "game",
+  "releases": [
+    {
+      "tag": "20051218",
+      "url": "https://archive.org/download/eden.-7z/EDEN.zip",
+      "published_at": "2005-12-18",
+      "size": 80874845,
+      "sha256": "dea12f2f7964cb3af34516ba6d39369501a9a4bf2c668d816527996a89511f23",
+      "eboot_md5": "e2b07e4edf89662e7f1532c8c9596eca"
+    }
+  ],
+  "tags": [
+    "visual novel"
+  ],
+  "media": {
+    "screenshots": [
+      "https://archive.org/download/eden.-7z/EDEN00284_00000.jpg"
+    ],
+    "icon": "icons/eden_\u697d\u5712.png"
+  },
+  "description": "Visual novel for PSP from the Team Eye Mask hybrid mini-novel series, which also has a Windows version. The readme is in Japanese and says it runs on older PSP system software versions only.",
+  "website": "https://web.archive.org/web/20070328235339/http://www.team-eye-mask.com:80/game/rakuen.php"
+}

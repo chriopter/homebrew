@@ -1,0 +1,26 @@
+{
+  "name": "Shoot * Arcade",
+  "id": "shoot__arcade",
+  "summary": "Homebrew game for PSP.",
+  "author": "xpierrex, cladil, neuadine",
+  "ai_used": false,
+  "requires_additional_files": false,
+  "category": "game",
+  "releases": [
+    {
+      "tag": "20071105",
+      "url": "https://archive.org/download/shoot-arcade-v-0.1.7z/Shoot%20Arcade%20v0.1.zip",
+      "published_at": "2007-11-05",
+      "size": 9986980,
+      "sha256": "42bff5dca674264a99b5eb1de363b0c7f92f7deb0d52afa351adb6c5bb691748",
+      "eboot_md5": "d6c18de587fc4a1be0fa0026211f78b5"
+    }
+  ],
+  "tags": [],
+  "media": {
+    "screenshots": [
+      "https://archive.org/download/shoot-arcade-v-0.1.7z/SHOO01426_00000.jpg"
+    ],
+    "icon": "icons/shoot__arcade.png"
+  }
+}

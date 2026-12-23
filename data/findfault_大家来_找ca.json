@@ -1,0 +1,27 @@
+{
+  "name": "FindFault [\u5927\u5bb6\u6765/\u627eca]",
+  "id": "findfault_\u5927\u5bb6\u6765_\u627eca",
+  "summary": "Spot-the-difference game for PSP, in Chinese, built with the libnge2 library.",
+  "author": "Topoc",
+  "ai_used": false,
+  "requires_additional_files": false,
+  "category": "game",
+  "releases": [
+    {
+      "tag": "20090726",
+      "url": "https://archive.org/download/topoc-find-faultr-1.-7z/TopocFindFault%28r1%29.zip",
+      "published_at": "2009-07-26",
+      "size": 29785219,
+      "sha256": "cea0bea5e90aa2d8322414493afdad8cad2019eb3d402a4655cb1f9da2841348",
+      "eboot_md5": "702fddc8c56927ac39745963d54f5ac3"
+    }
+  ],
+  "tags": [],
+  "media": {
+    "screenshots": [
+      "https://archive.org/download/topoc-find-faultr-1.-7z/TOPO01654_00001.jpg"
+    ],
+    "icon": "icons/findfault_\u5927\u5bb6\u6765_\u627eca.png"
+  },
+  "description": "Spot-the-difference game for PSP, in Chinese, built with the libnge2 library."
+}

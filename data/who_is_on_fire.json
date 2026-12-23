@@ -1,0 +1,29 @@
+{
+  "name": "Who is on Fire?",
+  "id": "who_is_on_fire",
+  "summary": "Homebrew game for PSP.",
+  "author": "Antoine Letouzey, Romuald Genevois, Yan2Yan",
+  "ai_used": false,
+  "requires_additional_files": false,
+  "category": "game",
+  "releases": [
+    {
+      "tag": "20070520",
+      "url": "https://archive.org/download/wiof.7z/wiof.zip",
+      "published_at": "2007-05-20",
+      "size": 5350503,
+      "sha256": "286e8c2add9db8013c1de0c34af16cfe4438a0eca3c038e664f241e0eb54ca70",
+      "eboot_md5": "c032400c72707013d49bd7d37ff53b66"
+    }
+  ],
+  "tags": [
+    "Gx-mod/XtreamLua 2007"
+  ],
+  "media": {
+    "screenshots": [
+      "https://archive.org/download/wiof.7z/WIOF00437_00000.jpg"
+    ],
+    "icon": "icons/who_is_on_fire.png"
+  },
+  "source": "https://github.com/guyver2/wiof"
+}

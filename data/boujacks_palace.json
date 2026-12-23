@@ -1,0 +1,28 @@
+{
+  "name": "Boujack's Palace",
+  "id": "boujacks_palace",
+  "summary": "Slot machine game for PSP.",
+  "author": "Boujack",
+  "ai_used": false,
+  "requires_additional_files": false,
+  "category": "game",
+  "releases": [
+    {
+      "tag": "20100205",
+      "url": "https://archive.org/download/boujacks-palace.-7z/Boujack%27s%20Palace.zip",
+      "published_at": "2010-02-05",
+      "size": 2101013,
+      "sha256": "ea0bfef73af122dd8a4cd569a1b63d264ecc87ef18c986ef2ee86a6c8386e718",
+      "eboot_md5": "ffc7d952e3ed72ea92f993e0f47956e7"
+    }
+  ],
+  "tags": [],
+  "media": {
+    "screenshots": [
+      "https://archive.org/download/boujacks-palace.-7z/BOUJ01471_00000.png"
+    ],
+    "icon": "icons/boujacks_palace.png"
+  },
+  "description": "Slot machine game for PSP, letting you play casino-style without betting real money. This revamped version has new code, new graphics and an extra game mode.",
+  "website": "https://boujackluadeveloper.wordpress.com/2011/08/31/release-boujack-palaces-renew/"
+}
