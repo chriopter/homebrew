@@ -63,7 +63,7 @@ class Homebrew:
     scan_releases: bool | None = None
 
     def __post_init__(self):
-        if any(char in self.id for char in ["[" , "]", "?", "!", "*", "\"", "'", "<", ">"]):
+        if any(char in self.id for char in ["[" , "]", "?", "!", "*", "\"", "'", "<", ">", "|", ":"]):
             raise HomebrewProcessingException(f"Invalid character in id: {self.id}")
 
     def __gt__(self, other: 'Homebrew') -> bool:

@@ -96,7 +96,7 @@ def convert_name_to_identifier(name: str) -> str:
   identifier = identifier.replace(" ", "_")
   identifier = identifier.replace(":", "")
   identifier = identifier.replace("/", "_")
-  identifier = re.sub(r"[\[\]\?\!\*\"\'\<\>]", "", identifier)
+  identifier = re.sub(r"[\[\]\?\!\*\"\'\<\>\|\:]", "", identifier)
 
   return identifier
 
