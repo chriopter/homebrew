@@ -1,0 +1,35 @@
+{
+  "name": "PSP Debug Bridge",
+  "id": "psp_debug_bridge",
+  "summary": "Debug a PSP from a PC over USB or Wi-Fi (ARK plugin)",
+  "author": "Solomag",
+  "ai_used": true,
+  "requires_additional_files": false,
+  "category": "application",
+  "releases": [
+    {
+      "tag": "v2.6.0",
+      "url": "https://github.com/Solomag/psp-debug-bridge/releases/download/v2.6.0/pspdb-2.6.0.zip",
+      "published_at": "2026-12-17",
+      "size": 299880,
+      "sha256": "0ba7aff3bb97ace16f7f5687487f5d8f29299b2d2783242b90b8dccc8058597f",
+      "eboot_md5": "bdc74b32be8309f934ff80b1d13de41f"
+    }
+  ],
+  "tags": [
+    "development",
+    "debugging",
+    "plugin"
+  ],
+  "media": {
+    "screenshots": [
+      "https://raw.githubusercontent.com/Solomag/psp-debug-bridge/main/docs/xmb-shot.png"
+    ],
+    "icon": "icons/psp_debug_bridge.png"
+  },
+  "description": "A kernel plugin for ARK CFW plus a PC tool (Python): screenshots and live view, file transfer, running EBOOTs, button presses and the crash log, over USB (WinUSB), Wi-Fi or PSPLink. The EBOOT is a setup program that carries the plugin: run it and press X to install it and switch it on in PLUGINS.TXT (a backup is kept; triangle switches it off). Beta, tested on a PSP-3000 with ARK 6.61 only. The PC tool is in the zip, in pc/.",
+  "website": "https://github.com/Solomag/psp-debug-bridge",
+  "source": "https://github.com/Solomag/psp-debug-bridge",
+  "license": "GPLv3",
+  "scan_releases": true
+}
