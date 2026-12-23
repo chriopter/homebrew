@@ -57,7 +57,7 @@ function changePage(page) {
 function createPaginationLinks() {
   const pagination = document.getElementById("pagination");
   pagination.innerHTML = "";
-  let pageCount = Math.ceil(filtered_catalog.length/pageSize);
+  let pageCount = Math.max(Math.ceil(filtered_catalog.length/pageSize), 1);
 
   let first_div = document.createElement("div");
   let previous_div = document.createElement("div");
@@ -150,7 +150,6 @@ function applyFilters() {
   }
   if (filtered_catalog.length == 0) {
     document.getElementById("tag_select").value = "";
-    applyFilters();
   }
   currentPage = 1;
   populateTags();
