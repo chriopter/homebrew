@@ -8,13 +8,13 @@
   "category": "game",
   "releases": [
     {
-      "tag": "ca0bdbc",
+      "tag": "2fb626e",
       "url": "https://www.doomed.k0.tel/zip/DooMEd.zip",
       "published_at": "2026-12-23",
-      "size": 34797050,
-      "sha256": "9be26e9dea64568ed77f9524c726e94df475d19a9b51ac6059dc422875627d49",
-      "eboot_md5": "f24aab37bd54d66e3caddb035e7ab4ae",
-      "changelog": "Browse lobbies now shows every lobby: who hosts it, which game and WADs, the map and the mode.\nLobbies you can join are yellow. DooMEd loads the same WADs and patches as the host by itself.\nFor the other lobbies the list names the file you need.\nDifferent widescreen HUD or sky files no longer keep players apart.\nA search that finds no game for a minute suggests the other kind of network.\nYour PSP nickname and WAD names show in the list and on the website. Bad words are hidden.\nEveryone in a multiplayer game needs this build."
+      "size": 34901263,
+      "sha256": "90fb82cfa8d6105f64b092b5e2785f120e20b1b9301a0f29d09ba54a8a951fee",
+      "eboot_md5": "b1b2c7136c9929e583170ecf0f23a813",
+      "changelog": "The host can set match rules: rounds, frag limit, time limit and what comes next.\nAfter a deathmatch round the players vote on the next map.\nCo-op can be played with one life per map and a number of attempts.\nCo-op goes on with the next episode instead of stopping.\nThe host can turn off the minimap, automap and secret counts for a match.\nYour last choices as host are remembered for each game and its mods.\nThe players are green, red, yellow and blue.\nThe lobby shows the players in their colors and the game's icon. There are 138 icons.\nYour view moves at once in network games, and players share the delay of a slow connection.\nSaving and loading are off in multiplayer and gone from the pause menu.\nThe lobby list shows the icon of each game.\nThe lobby has a chat, and the host starts the game when ready, also with free seats.\nColored bars in the top right show the connection in every multiplayer game.\nIf your build is too old for the relay, DooMEd offers the update instead of a QR code.\nDooMEd loads only the add-ons you choose. Auto-load add-on is off unless you turn it on.\nThe Game page opens without reading every WAD again."
     }
   ],
   "tags": [
