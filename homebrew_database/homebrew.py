@@ -61,6 +61,7 @@ class Homebrew:
     icon: str | None = None
     # CI controls must survive add-resources-and-info.py's JSON round trip.
     scan_releases: bool | None = None
+    pspdx: str | None = None
 
     def __post_init__(self):
         if any(char in self.id for char in ["[" , "]", "?", "!", "*", "\"", "'", "<", ">", "|", ":"]):
@@ -110,6 +111,8 @@ class Homebrew:
             return_dict["languages"] = self.languages
         if include_ci and self.scan_releases is not None:
             return_dict["scan_releases"] = self.scan_releases
+        if include_ci and self.pspdx is not None:
+            return_dict["pspdx"] = self.pspdx
         
         self.releases.sort(reverse=True)
         for release in self.releases:
@@ -155,6 +158,7 @@ def get_homebrew_from_json_data(id: str, data: dict) -> Homebrew:
           icon=data["media"].get("icon", None),
           languages=data.get("languages", list()),
           scan_releases=data.get("scan_releases", None),
+          pspdx=data.get("pspdx", None),
         )
     except (KeyError, ValueError) as e:
         raise HomebrewProcessingException(f"Could not process json data for {id}") from e

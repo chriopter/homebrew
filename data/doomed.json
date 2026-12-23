@@ -9,7 +9,7 @@
   "releases": [
     {
       "tag": "2fb626e",
-      "url": "https://www.doomed.k0.tel/zip/DooMEd.zip",
+      "url": "https://www.doomed.k0.tel/zip/DooMEd-2fb626e.zip",
       "published_at": "2026-12-23",
       "size": 34901263,
       "sha256": "90fb82cfa8d6105f64b092b5e2785f120e20b1b9301a0f29d09ba54a8a951fee",
@@ -37,5 +37,7 @@
   "license": "GPL-2.0-or-later",
   "languages": [
     "en"
-  ]
+  ],
+  "scan_releases": true,
+  "pspdx": "https://www.doomed.k0.tel/zip/DooMEd.pspdx"
 }

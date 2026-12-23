@@ -94,6 +94,8 @@ After creating the file, run the `add-resources-and-info.py` script once. This w
 ## Release updates
 
 - **Opt-in:** `"scan_releases": true` in [`data/`](data/); `source` names the GitHub repo.
+- **Outside GitHub:** `"pspdx"` holds the HTTPS URL of a [`.pspdx`](https://chriopter.github.io/pspdx/#pspdx-v1)
+  with a `release`. Its ZIP must be on the same host. It replaces the listed release when the tag changes.
 - **Daily:** add stable releases, checksums and the latest icon.
 - **Metadata:** unchanged; drafts and prereleases are skipped.
 - **ZIP:** one ZIP, or exactly one with `psp` in its name.
