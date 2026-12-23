@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Refresh opted-in database entries from GitHub releases, without .pspdx.
+"""Refresh opted-in database entries from GitHub releases or a hosted .pspdx.
 
 Only releases and, when a newer package supplies one, the icon are changed.
 Each entry is prepared completely before writing; failures leave it intact.
@@ -30,6 +30,8 @@ MAX_API_RESPONSE = 8 * 1024 * 1024
 MAX_UNPACKED = 512 * 1024 * 1024
 MAX_EBOOT = 64 * 1024 * 1024
 MAX_ICON = 2 * 1024 * 1024
+MAX_PSPDX = 64 * 1024
+PSPDX_SCHEMA = "https://chriopter.github.io/pspdx/schema/pspdx-v1.json"
 
 
 class ScanError(ValueError):
@@ -218,6 +220,8 @@ def check_known_asset(repo, release, existing):
 
 
 def prepare(data, fetcher):
+    if "pspdx" in data:
+        return prepare_pspdx(data=data, fetcher=fetcher)
     repo = repository(source=data.get("source"))
     existing = data["releases"]
     if not isinstance(existing, list):
@@ -268,6 +272,46 @@ def prepare(data, fetcher):
     return updated, icon
 
 
+def prepare_pspdx(data, fetcher):
+    location = data["pspdx"]
+    if not isinstance(location, str) or not location.startswith("https://"):
+        raise ScanError("pspdx must be an HTTPS URL")
+    content = fetcher(location)
+    if len(content) > MAX_PSPDX:
+        raise ScanError(".pspdx too large")
+    info = json.loads(content)
+    if info["schema"] != PSPDX_SCHEMA:
+        raise ScanError("unknown .pspdx schema")
+    tag, url = info["release"]["tag"], info["release"]["url"]
+    if not isinstance(tag, str) or not tag:
+        raise ScanError("release tag must be a string")
+    if urllib.parse.urlsplit(url)[:2] != urllib.parse.urlsplit(location)[:2]:
+        raise ScanError("release ZIP is not on the host of the .pspdx")
+    published = datetime.datetime.fromisoformat(
+        info["release"]["published_at"].replace("Z", "+00:00")
+    )
+    if tag_key(tag=tag) in {tag_key(tag=r["tag"]) for r in data["releases"]}:
+        return data, None
+    archive = fetcher(url)
+    try:
+        eboot_md5, icon = inspect_package(archive=archive)
+    except PackageError as error:
+        LOGGER.warning("%s %s: %s, skipped", location, tag, error)
+        return data, None
+    updated = copy.deepcopy(data)
+    updated["releases"] = [
+        {
+            "tag": tag,
+            "url": url,
+            "published_at": published.date().isoformat(),
+            "size": len(archive),
+            "sha256": hashlib.sha256(archive).hexdigest(),
+            "eboot_md5": eboot_md5,
+        }
+    ]
+    return updated, icon or None
+
+
 def atomic_write(path, content):
     path.parent.mkdir(parents=True, exist_ok=True)
     name = None
@@ -306,9 +350,9 @@ def scan(root, fetcher=fetch, dry_run=False):
                 atomic_write(path=path, content=content)
             changed += 1
             LOGGER.info(
-                "%s: %d releases added",
+                "%s: %d releases added or updated",
                 path.name,
-                len(updated["releases"]) - len(data["releases"]),
+                sum(r not in data["releases"] for r in updated["releases"]),
             )
         except (
             ValueError,

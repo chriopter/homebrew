@@ -90,6 +90,35 @@ def network(items, content=None):
     return get
 
 
+def hosted_entry():
+    data = entry()
+    data["source"] = "https://example.org/"
+    data["pspdx"] = "https://example.org/app.pspdx"
+    data["releases"][0]["url"] = "https://example.org/app-1.0.zip"
+    return data
+
+
+def pspdx(**changes):
+    return {
+        "schema": scanner.PSPDX_SCHEMA,
+        "source": "https://example.org/",
+        "name": "App",
+        "release": {
+            "tag": "2.0",
+            "url": "https://example.org/app-2.0.zip",
+            "published_at": "2026-10-01T12:00:00Z",
+            **changes,
+        },
+    }
+
+
+def hosted(info, content):
+    def get(url):
+        return json.dumps(info).encode() if url.endswith(".pspdx") else content
+
+    return get
+
+
 class ScannerTests(unittest.TestCase):
     def test_invalid_historical_package_does_not_block_new_releases(self):
         invalid = b"old invalid package"
@@ -447,6 +476,100 @@ class ScannerTests(unittest.TestCase):
                 include_ci=True,
             )
             self.assertIs(updated["scan_releases"], flag)
+
+    def test_pspdx_release_replaces_the_listed_one(self):
+        png = (ROOT / "resources" / "icons" / "pspdx.png").read_bytes()
+        content = archive(icon=png)
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "data").mkdir()
+            path = root / "data" / "app.json"
+            path.write_text(json.dumps(hosted_entry()))
+            fetcher = hosted(info=pspdx(), content=content)
+            self.assertEqual(scanner.scan(root=root, fetcher=fetcher), (1, []))
+            updated = json.loads(path.read_text())
+            self.assertEqual(
+                updated["releases"],
+                [
+                    {
+                        "tag": "2.0",
+                        "url": "https://example.org/app-2.0.zip",
+                        "published_at": "2026-10-01",
+                        "size": len(content),
+                        "sha256": hashlib.sha256(content).hexdigest(),
+                        "eboot_md5": scanner.inspect_package(archive=content)[0],
+                    }
+                ],
+            )
+            for key in hosted_entry().keys() - {"releases"}:
+                self.assertEqual(updated[key], hosted_entry()[key])
+            icon = root / "resources" / "icons" / "app.png"
+            self.assertEqual(icon.read_bytes(), png)
+            self.assertEqual(scanner.scan(root=root, fetcher=fetcher), (0, []))
+
+    def test_known_pspdx_tag_is_not_downloaded(self):
+        info = pspdx(tag="v1.0")
+
+        def get(url):
+            self.assertEqual(url, hosted_entry()["pspdx"])
+            return json.dumps(info).encode()
+
+        self.assertEqual(
+            scanner.prepare(data=hosted_entry(), fetcher=get), (hosted_entry(), None)
+        )
+
+    def test_unusable_pspdx_is_rejected_without_a_download(self):
+        broken = [
+            pspdx(url="https://example.com/app-2.0.zip"),
+            pspdx(url="http://example.org/app-2.0.zip"),
+            pspdx(url=None),
+            pspdx(tag=""),
+            pspdx(tag=2),
+            pspdx(published_at="soon"),
+            {**pspdx(), "schema": "https://example.org/other.json"},
+            {**pspdx(), "description": "x" * scanner.MAX_PSPDX},
+            {key: value for key, value in pspdx().items() if key != "release"},
+            [],
+        ]
+        for info in broken:
+            with (
+                self.subTest(info=str(info)[:200]),
+                tempfile.TemporaryDirectory() as directory,
+            ):
+                root = Path(directory)
+                (root / "data").mkdir()
+                path = root / "data" / "app.json"
+                path.write_text(json.dumps(hosted_entry()))
+                before = path.read_bytes()
+
+                def get(url):
+                    self.assertEqual(url, hosted_entry()["pspdx"])
+                    return json.dumps(info).encode()
+
+                changed, errors = scanner.scan(root=root, fetcher=get)
+                self.assertEqual((changed, len(errors)), (0, 1))
+                self.assertEqual(path.read_bytes(), before)
+
+    def test_pspdx_location_must_be_https(self):
+        for location in ["http://example.org/app.pspdx", "app.pspdx", None]:
+            data = hosted_entry()
+            data["pspdx"] = location
+            with self.subTest(location=location), self.assertRaises(scanner.ScanError):
+                scanner.prepare(data=data, fetcher=lambda url: self.fail(url))
+
+    def test_invalid_pspdx_package_is_skipped(self):
+        with self.assertLogs(scanner.LOGGER, level="WARNING"):
+            result = scanner.prepare(
+                data=hosted_entry(), fetcher=hosted(info=pspdx(), content=b"not a zip")
+            )
+        self.assertEqual(result, (hosted_entry(), None))
+
+    def test_pspdx_location_survives_enrichment_and_stays_out_of_the_catalog(self):
+        model = get_homebrew_from_json_data(id="app", data=hosted_entry())
+        self.assertNotIn("pspdx", model.to_dict())
+        self.assertEqual(
+            model.to_dict(include_ci=True)["pspdx"], hosted_entry()["pspdx"]
+        )
 
 
 if __name__ == "__main__":
