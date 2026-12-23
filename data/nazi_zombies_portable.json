@@ -1,7 +1,7 @@
 {
-  "name": "Nazi Zombies Portable",
+  "name": "Nazi Zombies: Portable",
   "id": "nazi_zombies_portable",
-  "summary": "3D zombie shooter for PSP.",
+  "summary": "Call of Duty: Zombies demake.",
   "author": "Blubswillrule, Ju[s]tice, Jukki, Biodude, Dr_Mabuse1981, Naievil, MotoLegacy, Derped_Crusader",
   "ai_used": false,
   "requires_additional_files": false,
@@ -16,7 +16,9 @@
       "eboot_md5": "6711a178f407deccc34874f0e8bd9cee"
     }
   ],
-  "tags": [],
+  "tags": [
+    "ad-hoc support"
+  ],
   "media": {
     "screenshots": [
       "https://archive.org/download/nzportable.7z/NZPO01089_00001.jpg"
