@@ -1,0 +1,26 @@
+{
+  "name": "Pokothin 2 [\u304f\u305d\u3052\u30fc\uff12]",
+  "id": "pokothin_2_\u304f\u305d\u3052\u30fc\uff12",
+  "summary": "Homebrew game for PSP.",
+  "author": "Mario",
+  "ai_used": false,
+  "requires_additional_files": false,
+  "category": "game",
+  "releases": [
+    {
+      "tag": "20050522",
+      "url": "https://archive.org/download/poko2.7z/poko2.zip",
+      "published_at": "2005-05-22",
+      "size": 94568,
+      "sha256": "6ff7b24c443ce808ff841b564f09e44601f633d1d4becff133a35329860f001e",
+      "eboot_md5": "72df13eab7fa5ba71187b3bd2548b529"
+    }
+  ],
+  "tags": [],
+  "media": {
+    "screenshots": [
+      "https://archive.org/download/poko2.7z/POKO00491_00000.jpg"
+    ],
+    "icon": "icons/pokothin_2_\u304f\u305d\u3052\u30fc\uff12.png"
+  }
+}

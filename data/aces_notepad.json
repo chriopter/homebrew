@@ -1,0 +1,27 @@
+{
+  "name": "Ace's Notepad",
+  "id": "aces_notepad",
+  "summary": "Lua notepad app with a custom text-input method for PSP.",
+  "author": "Ace Raven",
+  "ai_used": false,
+  "requires_additional_files": false,
+  "category": "application",
+  "releases": [
+    {
+      "tag": "20090908",
+      "url": "https://archive.org/download/aces-notepad.-7z/Ace%27s%20Notepad.zip",
+      "published_at": "2009-09-08",
+      "size": 851783,
+      "sha256": "7057d134b44ddf475c3c6a6569701476135fa736243557da5c0d6cdd1b3131e3",
+      "eboot_md5": "ff939ec8c9cf05d1cf50240781b719a3"
+    }
+  ],
+  "tags": [],
+  "media": {
+    "screenshots": [
+      "https://archive.org/download/aces-notepad.-7z/20210723055022.png"
+    ],
+    "icon": "icons/aces_notepad.png"
+  },
+  "description": "Lua-based notepad app that demonstrates a custom text-input method. Text can be saved to and loaded from a text file in the program directory."
+}

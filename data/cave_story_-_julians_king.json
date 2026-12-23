@@ -1,0 +1,27 @@
+{
+  "name": "Cave Story - Julian's King",
+  "id": "cave_story_-_julians_king",
+  "summary": "PSP port of a Cave Story mod.",
+  "author": "Andwhy",
+  "ai_used": false,
+  "requires_additional_files": false,
+  "category": "game",
+  "releases": [
+    {
+      "tag": "20100731",
+      "url": "https://archive.org/download/julians_r2.7z/julians_r2.zip",
+      "published_at": "2010-07-31",
+      "size": 1811623,
+      "sha256": "2e65711b59ae6b7759028ff3304e9879621d73ef737b8dae3c7a3d68d123224f",
+      "eboot_md5": "f74de2677c30c5de7057b36822569473"
+    }
+  ],
+  "tags": [],
+  "media": {
+    "screenshots": [
+      "https://archive.org/download/julians_r2.7z/JULI01017_00000.jpg"
+    ],
+    "icon": "icons/cave_story_-_julians_king.png"
+  },
+  "description": "Cave Story mod for PSP, ported using Cave Story PSP as a base."
+}

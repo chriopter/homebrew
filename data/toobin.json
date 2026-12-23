@@ -1,0 +1,26 @@
+{
+  "name": "Toobin'",
+  "id": "toobin",
+  "summary": "Homebrew game for PSP.",
+  "author": "CyberCouf",
+  "ai_used": false,
+  "requires_additional_files": false,
+  "category": "game",
+  "releases": [
+    {
+      "tag": "0.1.5",
+      "url": "https://archive.org/download/toobin_v0.1.5.7z/toobin_v0.1.5.zip",
+      "published_at": "2005-11-08",
+      "size": 664063,
+      "sha256": "3647095bede3767b655b2f75996c120f28f1c0245e470797832849d770b60701",
+      "eboot_md5": "ade86bd74ea4051e02a53542b83b9272"
+    }
+  ],
+  "tags": [],
+  "media": {
+    "screenshots": [
+      "https://archive.org/download/toobin_v0.1.5.7z/LUAP01126_00003.png"
+    ],
+    "icon": "icons/toobin.png"
+  }
+}

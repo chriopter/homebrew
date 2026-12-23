@@ -1,0 +1,26 @@
+{
+  "name": "Kehen I for PSP [\u523b\u75d5I for PSP]",
+  "id": "kehen_i_for_psp_\u523b\u75d5i_for_psp",
+  "summary": "Visual novel for PSP.",
+  "author": "\u5c01\u9b54\u591c\u541b",
+  "ai_used": false,
+  "requires_additional_files": false,
+  "category": "game",
+  "releases": [
+    {
+      "tag": "20090711",
+      "url": "https://archive.org/download/ke-hen-i-for-psp.-7z/KeHen%20I%20for%20PSP.zip",
+      "published_at": "2009-07-11",
+      "size": 88737367,
+      "sha256": "d2a2ae8e26ff40b503b2772f19242d92755e73902a761acfeacaede4b04dd497",
+      "eboot_md5": "8262ce2e927fd58b3ea5673520130ae7"
+    }
+  ],
+  "tags": [],
+  "media": {
+    "screenshots": [
+      "https://archive.org/download/ke-hen-i-for-psp.-7z/KEHE01198_00000.jpg"
+    ],
+    "icon": "icons/kehen_i_for_psp_\u523b\u75d5i_for_psp.png"
+  }
+}

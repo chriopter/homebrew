@@ -1,0 +1,27 @@
+{
+  "name": "H!T-!T",
+  "id": "ht-t",
+  "summary": "Hit the annoying emoji.",
+  "author": "kronicali24",
+  "ai_used": false,
+  "requires_additional_files": false,
+  "category": "game",
+  "releases": [
+    {
+      "tag": "20090210",
+      "url": "https://archive.org/download/h-t-t.-7z/H%21T-%21T.zip",
+      "published_at": "2009-02-10",
+      "size": 9545815,
+      "sha256": "2bd187603e129797a684f9e6a71f093f8641dfdc5c9da9ba7e47e06243f3981f",
+      "eboot_md5": "477b076b785befaddbd84bdb20ebfc99"
+    }
+  ],
+  "tags": [],
+  "media": {
+    "screenshots": [
+      "https://archive.org/download/h-t-t.-7z/H%21T-00351_00001.png"
+    ],
+    "icon": "icons/ht-t.png"
+  },
+  "description": "Aim-and-hit game for PSP, made as a simple first project."
+}

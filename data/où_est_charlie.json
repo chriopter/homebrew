@@ -1,0 +1,27 @@
+{
+  "name": "O\u00f9 est Charlie?",
+  "id": "o\u00f9_est_charlie",
+  "summary": "Find the character in the picture.",
+  "author": "MasterXP, Ptiloulou12",
+  "ai_used": false,
+  "requires_additional_files": false,
+  "category": "game",
+  "releases": [
+    {
+      "tag": "20080905",
+      "url": "https://archive.org/download/ou-est-charlie.-7z/Ou%20Est%20Charlie.zip",
+      "published_at": "2008-09-05",
+      "size": 6653490,
+      "sha256": "b515d4bb578bde0b2a6ec5af2cd15eea9c5594e12fa6849c45808f7ad77979de",
+      "eboot_md5": "f02ccca70b2c69e4b273dc2abb2215ee"
+    }
+  ],
+  "tags": [],
+  "media": {
+    "screenshots": [
+      "https://archive.org/download/ou-est-charlie.-7z/OU%20E01256_00000.png"
+    ],
+    "icon": "icons/o\u00f9_est_charlie.png"
+  },
+  "description": "Where's Waldo style find-the-character game for PSP."
+}

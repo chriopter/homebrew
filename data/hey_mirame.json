@@ -1,0 +1,27 @@
+{
+  "name": "Hey!! Mirame!!",
+  "id": "hey_mirame",
+  "summary": "Novelty Lua program for PSP, inspired by a retail game, in which you choose eyes and make them wink or look left and right.",
+  "author": "Neo_Ace",
+  "ai_used": false,
+  "requires_additional_files": false,
+  "category": "game",
+  "releases": [
+    {
+      "tag": "20070821",
+      "url": "https://archive.org/download/heymirame.7z/heymirame.zip",
+      "published_at": "2007-08-21",
+      "size": 6041030,
+      "sha256": "fc619dc8c2e7739ea3aec9d23c42fb760ee0aa827270672efed2ec3add1e2f76",
+      "eboot_md5": "5743e28c059dbfdea3a5f99a54940a8b"
+    }
+  ],
+  "tags": [],
+  "media": {
+    "screenshots": [
+      "https://archive.org/download/heymirame.7z/EBOO00649_00000.jpg"
+    ],
+    "icon": "icons/hey_mirame.png"
+  },
+  "description": "Novelty Lua program for PSP, inspired by a retail game, in which you choose eyes and make them wink or look left and right."
+}

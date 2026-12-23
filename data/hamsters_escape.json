@@ -1,0 +1,26 @@
+{
+  "name": "Hamster's Escape",
+  "id": "hamsters_escape",
+  "summary": "Homebrew game for PSP.",
+  "author": "GameMaster",
+  "ai_used": false,
+  "requires_additional_files": false,
+  "category": "game",
+  "releases": [
+    {
+      "tag": "20110903",
+      "url": "https://archive.org/download/hamsters-escape-psp/Hamster%27s%20Escape%20%28PSP%29.zip",
+      "published_at": "2011-09-03",
+      "size": 1052112,
+      "sha256": "3477c85bb87e0e3df933e58445245fd3803d7f3d3d346df25d6624834c2c10e2",
+      "eboot_md5": "adf3b4f4ea144f7e73eb879a109d0e27"
+    }
+  ],
+  "tags": [],
+  "media": {
+    "screenshots": [
+      "https://archive.org/download/hamsters-escape-psp/HAMS01859_00001.png"
+    ],
+    "icon": "icons/hamsters_escape.png"
+  }
+}

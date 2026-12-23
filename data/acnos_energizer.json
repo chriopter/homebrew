@@ -1,0 +1,27 @@
+{
+  "name": "Acno's Energizer",
+  "id": "acnos_energizer",
+  "summary": "Puzzle game for PSP.",
+  "author": "alatnet",
+  "ai_used": false,
+  "requires_additional_files": false,
+  "category": "game",
+  "releases": [
+    {
+      "tag": "20060128",
+      "url": "https://archive.org/download/acnos-energizer.-7z/acno%27s%20energizer.zip",
+      "published_at": "2006-01-28",
+      "size": 2547786,
+      "sha256": "e1686b87fd9719d3226c2001702cf989da4fa1f7039d299f6f9a30c0cf522369",
+      "eboot_md5": "ade86bd74ea4051e02a53542b83b9272"
+    }
+  ],
+  "tags": [],
+  "media": {
+    "screenshots": [
+      "https://archive.org/download/acnos-energizer.-7z/LUAP01078_00000.jpg"
+    ],
+    "icon": "icons/acnos_energizer.png"
+  },
+  "description": "Port of a Flash game originally published on Miniclip in 2000, for PSP. Written in Lua, with menus and music."
+}

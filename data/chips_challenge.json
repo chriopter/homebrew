@@ -1,0 +1,27 @@
+{
+  "name": "Chip's Challenge",
+  "id": "chips_challenge",
+  "summary": "Port of the 1989 tile-based puzzle game Chip's Challenge for PSP, containing five levels.",
+  "author": "Chimecho",
+  "ai_used": false,
+  "requires_additional_files": false,
+  "category": "game",
+  "releases": [
+    {
+      "tag": "20100101",
+      "url": "https://archive.org/download/chips-en-lua.-7z/Chips%20en%20Lua.zip",
+      "published_at": "2010-01-01",
+      "size": 892417,
+      "sha256": "a6eb3a4046e1acac2d508d6c3518a232997f911fe88110ffc053e7712f746954",
+      "eboot_md5": "09b864ed414c4d0220b1afba583e98a0"
+    }
+  ],
+  "tags": [],
+  "media": {
+    "screenshots": [
+      "https://archive.org/download/chips-en-lua.-7z/CHIP01068_00000.png"
+    ],
+    "icon": "icons/chips_challenge.png"
+  },
+  "description": "Port of the 1989 tile-based puzzle game Chip's Challenge for PSP, containing five levels."
+}

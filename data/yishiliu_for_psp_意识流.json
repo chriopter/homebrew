@@ -1,0 +1,26 @@
+{
+  "name": "Yishiliu for PSP [\u610f\u8bc6\u6d41]",
+  "id": "yishiliu_for_psp_\u610f\u8bc6\u6d41",
+  "summary": "PSP port of an indie visual novel.",
+  "author": "\u5c01\u9b54\u591c\u541b",
+  "ai_used": false,
+  "requires_additional_files": false,
+  "category": "game",
+  "releases": [
+    {
+      "tag": "20090101",
+      "url": "https://archive.org/download/yisiliu-for-psp.-7z/yisiliu%20for%20PSP.zip",
+      "published_at": "2009-01-01",
+      "size": 92997772,
+      "sha256": "5f3f5b27d10eb879d97b383e92e5479018ebca0f005bd883ed5cab3113a7262c",
+      "eboot_md5": "6e9e00f4e2657a64fee3cd95ffc6d4c5"
+    }
+  ],
+  "tags": [],
+  "media": {
+    "screenshots": [
+      "https://archive.org/download/yisiliu-for-psp.-7z/YISI01410_00001.jpg"
+    ],
+    "icon": "icons/yishiliu_for_psp_\u610f\u8bc6\u6d41.png"
+  }
+}

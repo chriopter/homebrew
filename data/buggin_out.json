@@ -1,0 +1,30 @@
+{
+  "name": "Buggin' Out",
+  "id": "buggin_out",
+  "summary": "3D platformer for PSP, made for a game jam.",
+  "author": "thegoodjakeward",
+  "ai_used": false,
+  "requires_additional_files": false,
+  "category": "game",
+  "releases": [
+    {
+      "tag": "20221021",
+      "url": "https://archive.org/download/buggin-out/PSP%20Game%20Jam%202022.zip",
+      "published_at": "2022-10-21",
+      "size": 25754044,
+      "sha256": "73a28106eca61fdad49276e444190651f4b2bb5e6d50153bf5f6951210f25248",
+      "eboot_md5": "918cf3acb96c21c6d9642d14b6744370"
+    }
+  ],
+  "tags": [
+    "PSP-2000+ only"
+  ],
+  "media": {
+    "screenshots": [
+      "https://archive.org/download/buggin-out/PSP%2001195_00000.png"
+    ],
+    "icon": "icons/buggin_out.png"
+  },
+  "description": "3D platformer for PSP, made for a game jam.",
+  "website": "https://thegoodjakeward.itch.io/buggin-out"
+}

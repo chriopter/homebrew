@@ -1,0 +1,26 @@
+{
+  "name": "Can't Believe my Luck - Sports!",
+  "id": "cant_believe_my_luck_-_sports",
+  "summary": "Collection of mini games for PSP.",
+  "author": "Korosu Itai, Yprum",
+  "ai_used": false,
+  "requires_additional_files": false,
+  "category": "game",
+  "releases": [
+    {
+      "tag": "20070101",
+      "url": "https://archive.org/download/cbmlmini-games.-7z/CBMLminiGames.zip",
+      "published_at": "2007-01-01",
+      "size": 1242769,
+      "sha256": "32d01606067f70c7a7c9415d7b53fa0bc98e4b8ac55c4c72c985346f4e1feb24",
+      "eboot_md5": "958c01b6e0a3610d6fd9f72748c7c0bb"
+    }
+  ],
+  "tags": [],
+  "media": {
+    "screenshots": [
+      "https://archive.org/download/cbmlmini-games.-7z/CBML01208_00001.png"
+    ],
+    "icon": "icons/cant_believe_my_luck_-_sports.png"
+  }
+}

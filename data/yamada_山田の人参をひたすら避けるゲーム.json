@@ -1,0 +1,28 @@
+{
+  "name": "Yamada [\u5c71\u7530\u306e\u4eba\u53c2\u3092\u3072\u305f\u3059\u3089\u907f\u3051\u308b\u30b2\u30fc\u30e0]",
+  "id": "yamada_\u5c71\u7530\u306e\u4eba\u53c2\u3092\u3072\u305f\u3059\u3089\u907f\u3051\u308b\u30b2\u30fc\u30e0",
+  "summary": "Touhou Project fan game for PSP.",
+  "author": "\u6771\u65b9\u3068\u304b\u3068\u304b (TOHO Etcetra)",
+  "ai_used": false,
+  "requires_additional_files": false,
+  "category": "game",
+  "releases": [
+    {
+      "tag": "20080205",
+      "url": "https://archive.org/download/yamada.-7z/YAMADA.zip",
+      "published_at": "2008-02-05",
+      "size": 17773829,
+      "sha256": "f4d81111530461da72996324da30002d6dd18bb2a503a0ce59c9664ab1561448",
+      "eboot_md5": "7209b65cffe71d631e3d5cc8b31a9365"
+    }
+  ],
+  "tags": [],
+  "media": {
+    "screenshots": [
+      "https://archive.org/download/yamada.-7z/snap003.bmp.png"
+    ],
+    "icon": "icons/yamada_\u5c71\u7530\u306e\u4eba\u53c2\u3092\u3072\u305f\u3059\u3089\u907f\u3051\u308b\u30b2\u30fc\u30e0.png"
+  },
+  "description": "Avoidance game for PSP modified from Crash!Car, in which you keep driving down a highway dodging giant carrots instead of cars.",
+  "website": "https://www7b.biglobe.ne.jp/~hanu9/"
+}

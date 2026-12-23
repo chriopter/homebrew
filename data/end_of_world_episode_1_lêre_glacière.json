@@ -1,0 +1,26 @@
+{
+  "name": "End of World Episode 1: L'\u00eare glaci\u00e8re",
+  "id": "end_of_world_episode_1_l\u00eare_glaci\u00e8re",
+  "summary": "Homebrew game for PSP.",
+  "author": "SuperMagicien",
+  "ai_used": false,
+  "requires_additional_files": false,
+  "category": "game",
+  "releases": [
+    {
+      "tag": "20100306",
+      "url": "https://archive.org/download/end-of-world-ep-1.7z/End%20of%20World%20-%20Ep1.zip",
+      "published_at": "2010-03-06",
+      "size": 2837758,
+      "sha256": "c1b102cf6d40e448885da1ef7998d46fd0810d309f36d9250623a7689ce5c0f7",
+      "eboot_md5": "0be0e020fa3100ad43e2ee7346ca878c"
+    }
+  ],
+  "tags": [],
+  "media": {
+    "screenshots": [
+      "https://archive.org/download/end-of-world-ep-1.7z/END%2001415_00002.png"
+    ],
+    "icon": "icons/end_of_world_episode_1_l\u00eare_glaci\u00e8re.png"
+  }
+}

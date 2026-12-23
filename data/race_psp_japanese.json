@@ -1,0 +1,26 @@
+{
+  "name": "RACE! PSP [Japanese]",
+  "id": "race_psp_japanese",
+  "summary": "Japanese-language version of the NeoGeo Pocket and Pocket Color emulator for PSP.",
+  "author": "takka",
+  "ai_used": false,
+  "requires_additional_files": false,
+  "category": "emulator",
+  "releases": [
+    {
+      "tag": "2.16jp",
+      "url": "https://archive.org/download/race-jp.-7z/RACE_JP.zip",
+      "published_at": "2009-11-01",
+      "size": 331727,
+      "sha256": "54589c103d0036eb2d511cbfc392ef1188c9b1126e0fcdb179dd49d7cbe4d1b4",
+      "eboot_md5": "88f4cbd2ad839fe2843b74ba0ce8f28b"
+    }
+  ],
+  "tags": [],
+  "media": {
+    "screenshots": [
+      "https://archive.org/download/race-jp.-7z/RACE00532_00000.jpg"
+    ],
+    "icon": "icons/race_psp_japanese.png"
+  }
+}

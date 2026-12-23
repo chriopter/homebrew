@@ -1,0 +1,29 @@
+{
+  "name": "m@skaku: Wonder Momo '09",
+  "id": "m@skaku_wonder_momo_09",
+  "summary": "OpenBOR mod for PSP.",
+  "author": "scara",
+  "ai_used": false,
+  "requires_additional_files": false,
+  "category": "game",
+  "releases": [
+    {
+      "tag": "20100131",
+      "url": "https://archive.org/download/m-skaku/m-skaku_2635.zip",
+      "published_at": "2010-01-31",
+      "size": 107334357,
+      "sha256": "5e17af059fc23129be7bd398d8d6eba9ea90b43999b079689fe1a1e8120aa74d",
+      "eboot_md5": "e4a027c28624bfd375e52dd5a9bb77ff"
+    }
+  ],
+  "tags": [
+    "openBOR"
+  ],
+  "media": {
+    "screenshots": [
+      "https://archive.org/download/m-skaku/20221009012718.png"
+    ],
+    "icon": "icons/m@skaku_wonder_momo_09.png"
+  },
+  "description": "Fan-made beat-em-up for PSP, built as an OpenBOR mod. It has nine stages and a choice of several playable characters, each with their own special moves."
+}

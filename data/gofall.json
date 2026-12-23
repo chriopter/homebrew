@@ -1,0 +1,29 @@
+{
+  "name": "Go!Fall",
+  "id": "gofall",
+  "summary": "This homebrew game requires a Go!Cam to function.",
+  "author": "Total Noob",
+  "ai_used": false,
+  "requires_additional_files": false,
+  "category": "game",
+  "releases": [
+    {
+      "tag": "20091129",
+      "url": "https://archive.org/download/go-fall.-7z/Go%21Fall.zip",
+      "published_at": "2009-11-29",
+      "size": 10253400,
+      "sha256": "66b6320c05353890fb3e4c14b6d93cc114dd2d1dc1cb0cff2e79059897bf192d",
+      "eboot_md5": "ef377a863e5b6faa58acd8308e7ceab0"
+    }
+  ],
+  "tags": [
+    "Go!Cam"
+  ],
+  "media": {
+    "screenshots": [
+      "https://archive.org/download/go-fall.-7z/20220123134101.png"
+    ],
+    "icon": "icons/gofall.png"
+  },
+  "description": "Augmented reality minigame for PSP that needs the Go!Cam camera and custom firmware. You move a sheet of paper with a red line to catch falling objects you create. Play in a bright room."
+}

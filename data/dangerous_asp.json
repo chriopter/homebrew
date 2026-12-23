@@ -1,0 +1,27 @@
+{
+  "name": "Dangerous Asp!",
+  "id": "dangerous_asp",
+  "summary": "ASCII snake on PSP.",
+  "author": "miinaturvat",
+  "ai_used": false,
+  "requires_additional_files": false,
+  "category": "game",
+  "releases": [
+    {
+      "tag": "20090426",
+      "url": "https://archive.org/download/dang-01293-00000/Dangerous%20Asp%21.zip",
+      "published_at": "2009-04-26",
+      "size": 57440,
+      "sha256": "92b73b184c05f4b5073ee28066b8a8bbe53904d365e73f81d3449c8fe759fec1",
+      "eboot_md5": "3f5bd2cf70b393f5fc65e95e45b4d25a"
+    }
+  ],
+  "tags": [],
+  "media": {
+    "screenshots": [
+      "https://archive.org/download/dang-01293-00000/DANG01293_00001.png"
+    ],
+    "icon": "icons/dangerous_asp.png"
+  },
+  "description": "ASCII snake game for PSP for one or two players on the same console. Written in C/C++."
+}

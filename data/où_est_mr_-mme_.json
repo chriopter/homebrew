@@ -1,0 +1,28 @@
+{
+  "name": "O\u00f9 Est Mr -Mme ?",
+  "id": "o\u00f9_est_mr_-mme_",
+  "summary": "Find the character in the picture.",
+  "author": "zouzzz",
+  "ai_used": false,
+  "requires_additional_files": false,
+  "category": "game",
+  "releases": [
+    {
+      "tag": "20140101",
+      "url": "https://archive.org/download/ou-est-mr-mme.-7z/Ou_est_Mr_Mme.zip",
+      "published_at": "2014-01-01",
+      "size": 16357242,
+      "sha256": "c68a80651a32ee15541c21d99f41b9258f77bc8c673f885d9724d312ecf8f8f8",
+      "eboot_md5": "b45777f8af85fee47955687b3f15854c"
+    }
+  ],
+  "tags": [],
+  "media": {
+    "screenshots": [
+      "https://archive.org/download/ou-est-mr-mme.-7z/OU_E01291_00000.jpg"
+    ],
+    "icon": "icons/o\u00f9_est_mr_-mme_.png"
+  },
+  "description": "Children's game for PSP adapted from the Mr. Men and Little Miss board game.",
+  "website": "http://bidouillouzzz.blogspot.com/2014/05/ou-est-mr-mme-la-release.html"
+}

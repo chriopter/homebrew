@@ -1,0 +1,27 @@
+{
+  "name": "PSP PowerWord [PSP \u82f1\u6c49\u53cc\u5411\u8bcd\u5178]",
+  "id": "psp_powerword_psp_\u82f1\u6c49\u53cc\u5411\u8bcd\u5178",
+  "summary": "Bidirectional English-Chinese dictionary for PSP.",
+  "author": "KRIS",
+  "ai_used": false,
+  "requires_additional_files": false,
+  "category": "application",
+  "releases": [
+    {
+      "tag": "20060220",
+      "url": "https://archive.org/download/psciba-0302.7z/PSCiba_0302.zip",
+      "published_at": "2006-02-20",
+      "size": 15696211,
+      "sha256": "43904415546059eac9549756302e305698f717b0ba287a00a417811ae0e888c4",
+      "eboot_md5": "450e8292c4f7f699056c5cc0b9530e26"
+    }
+  ],
+  "tags": [],
+  "media": {
+    "screenshots": [
+      "https://archive.org/download/psciba-0302.7z/pic_0002.png"
+    ],
+    "icon": "icons/psp_powerword_psp_\u82f1\u6c49\u53cc\u5411\u8bcd\u5178.png"
+  },
+  "description": "Bidirectional English-Chinese dictionary for the PSP. It features a custom input method mapped to the console's buttons for typing English letters and Chinese Pinyin or Wubi characters, supporting fuzzy searches and word association."
+}

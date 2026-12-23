@@ -1,0 +1,27 @@
+{
+  "name": "Elf Story [\u7cbe\u7075\u7269\u8bed]",
+  "id": "elf_story_\u7cbe\u7075\u7269\u8bed",
+  "summary": "Homebrew port of the Flash game.",
+  "author": "Sumo1311",
+  "ai_used": false,
+  "requires_additional_files": false,
+  "category": "game",
+  "releases": [
+    {
+      "tag": "1.0.1",
+      "url": "https://archive.org/download/elf-story/ElfStory_PSP-1.0.1.zip",
+      "published_at": "2026-11-11",
+      "size": 95323922,
+      "sha256": "d8438ae2ee404aa76506852dac0ebc4357dd0879ff68974b9480807bb5f88906",
+      "eboot_md5": "df3369bf8c112dca1e42d1debded61d1"
+    }
+  ],
+  "tags": [],
+  "media": {
+    "screenshots": [
+      "https://archive.org/download/elf-story/ELFS01445_00000.png"
+    ],
+    "icon": "icons/elf_story_\u7cbe\u7075\u7269\u8bed.png"
+  },
+  "description": "Side-scrolling action platformer for PSP, in Chinese. It has multiple weapons, skills and a two-player campaign over WLAN using two PSPs."
+}

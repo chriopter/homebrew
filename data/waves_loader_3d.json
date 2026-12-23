@@ -1,0 +1,27 @@
+{
+  "name": "Wave's Loader 3D",
+  "id": "waves_loader_3d",
+  "summary": "3D object viewer for PSP.",
+  "author": "Xeo-Swold",
+  "ai_used": false,
+  "requires_additional_files": false,
+  "category": "application",
+  "releases": [
+    {
+      "tag": "20120924",
+      "url": "https://archive.org/download/3-d.-7z/3D.zip",
+      "published_at": "2012-09-24",
+      "size": 1819170,
+      "sha256": "74fb41a2ec091b04dd3520193dfa9d8929afc1484880d9fb74ea0a4ed09ded69",
+      "eboot_md5": "d67901c9265cb6918a0eecea96c367bc"
+    }
+  ],
+  "tags": [],
+  "media": {
+    "screenshots": [
+      "https://archive.org/download/3-d.-7z/3DHO00119_00000.jpg"
+    ],
+    "icon": "icons/waves_loader_3d.png"
+  },
+  "description": "3D model viewer for PSP that loads OBJ files. Some OBJ files will not load, for example files larger than about 1.2 MB."
+}

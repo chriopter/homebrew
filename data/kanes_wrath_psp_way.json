@@ -1,0 +1,27 @@
+{
+  "name": "Kane's Wrath: PSP Way",
+  "id": "kanes_wrath_psp_way",
+  "summary": "Homebrew card game for PSP.",
+  "author": "sufferin-ollegator",
+  "ai_used": false,
+  "requires_additional_files": false,
+  "category": "game",
+  "releases": [
+    {
+      "tag": "20200101",
+      "url": "https://archive.org/download/kanes-wrath-psp-way.-7z/Kanes%20Wrath%20-%20Psp%20Way.zip",
+      "published_at": "2020-01-01",
+      "size": 13537933,
+      "sha256": "f77f6f12d4626324b98d40cd15c60fc8371fbea0f787d53b6a277110c4644986",
+      "eboot_md5": "918cf3acb96c21c6d9642d14b6744370"
+    }
+  ],
+  "tags": [],
+  "media": {
+    "screenshots": [
+      "https://archive.org/download/kanes-wrath-psp-way.-7z/KANE01801_00000.jpg"
+    ],
+    "icon": "icons/kanes_wrath_psp_way.png"
+  },
+  "description": "Unfinished real-time strategy style game for PSP inspired by Command & Conquer, made with ONElua."
+}

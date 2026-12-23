@@ -1,0 +1,27 @@
+{
+  "name": "All or nothing!",
+  "id": "all_or_nothing",
+  "summary": "Card game for PSP.",
+  "author": "ElPresi",
+  "ai_used": false,
+  "requires_additional_files": false,
+  "category": "game",
+  "releases": [
+    {
+      "tag": "20061101",
+      "url": "https://archive.org/download/all-or-nothing.-7z/All%20or%20Nothing.zip",
+      "published_at": "2006-11-01",
+      "size": 3041259,
+      "sha256": "60214f7d5ab13b3fa24640feefaaf181fd3d3b7fcd4e2bf3680db612cff97e8c",
+      "eboot_md5": "7f8e6348e23eb223c2571a5a7a1c751a"
+    }
+  ],
+  "tags": [],
+  "media": {
+    "screenshots": [
+      "https://archive.org/download/all-or-nothing.-7z/LUAP01292_00000.jpg"
+    ],
+    "icon": "icons/all_or_nothing.png"
+  },
+  "description": "Simple card game for PSP, written in Lua."
+}

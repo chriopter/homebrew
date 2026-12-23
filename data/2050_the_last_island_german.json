@@ -1,0 +1,28 @@
+{
+  "name": "2050: The Last Island [German]",
+  "id": "2050_the_last_island_german",
+  "summary": "3D adventure game for PSP.",
+  "author": "Stealth Kill",
+  "ai_used": false,
+  "requires_additional_files": false,
+  "category": "game",
+  "releases": [
+    {
+      "tag": "Demo",
+      "url": "https://archive.org/download/2050-demo-ger.-7z/2050DemoGer.zip",
+      "published_at": "2008-12-26",
+      "size": 7538974,
+      "sha256": "09ec7695e6db099dbd6f7809b1a010a0e25baa3d76320055d9d66d4f77d7beea",
+      "eboot_md5": "939823cf28de5993c4e3edbecec8e0f0"
+    }
+  ],
+  "tags": [],
+  "media": {
+    "screenshots": [
+      "https://archive.org/download/2050-demo-ger.-7z/205001845_00000.jpg"
+    ],
+    "icon": "icons/2050_the_last_island_german.png"
+  },
+  "description": "German-language 3D adventure demo for PSP, in the style of GTA and The Sims. It is set on a small island in a flooded world in 2050, and only the first mission is playable.",
+  "website": "https://web.archive.org/web/20100329234037/http://stealthkill.foren-city.de/topic,483,-release-2050-the-last-island-demo.html"
+}
