@@ -1,12 +1,19 @@
+# Build and temporary files
+temp/
+psp-archive.json
 dist/
 venv/
 __pycache__/
-.DS_Store
-temp/
+
+# Homebrew from archive.org that we have under different names
 data/panel-pop.json
 resources/icons/panel-pop.png
 data/gpsp-temp.json
 resources/icons/gpsp-temp.png
 data/laser_kombat_revised.json
 resources/icons/laser_kombat_revised.png
-psp-archive.json
+data/nazi_zombies_portable_reboot.json
+resources/icons/nazi_zombies_portable_reboot.png
+
+# Generic
+.DS_Store
