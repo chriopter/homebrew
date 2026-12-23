@@ -8,12 +8,57 @@
   "category": "application",
   "releases": [
     {
+      "tag": "v2.8.0",
+      "url": "https://github.com/Solomag/psp-debug-bridge/releases/download/v2.8.0/pspdb-2.8.0.zip",
+      "published_at": "2026-12-22",
+      "size": 350494,
+      "sha256": "e792f9636c1afd75886cd7ba197f7104d5612d12056ed7c3faa7c99c672ce673",
+      "eboot_md5": "dd321db41df742d923ac87adcd1cb67e",
+      "changelog": "New:\n- `pspdb test SCENARIO`: run a scenario on the PSP, compare screenshots with reference pictures, report a crash with its call stack, `result.json` and exit codes.\n- `pspdb symbolize ELF [LOG]`: turn a crash into a call stack with `function + offset` and, for an ELF built with `-g`, `file:line`. Works offline. The crash log now also keeps a piece of the stack and the module load addresses.\n- Fix: in the XMB, Network Settings failed while pspdb held the Wi-Fi. pspdb now lets the Wi-Fi go while a system network screen is open and connects again after; it does not answer over Wi-Fi in between.\n- Fix: with `usb=1` the Camera app (Go!Cam) crashed. The USB link now steps aside before the camera's drivers start.\n- Fix: with `trace=1` PSPLink could not start. The trace buffer now leaves it room.\n- PSPLink: the PC tool finds usbhostfs_pc's base port, or takes `--port N`; pspdb waits up to 30 s for PSPLink's USB module.\n\nChecked on a PSP-3000 (6.61, ARK 5.3.0): Network Settings scan, Camera with Go!Cam and `usb=1`, symbolize, test, `trace=1` in a homebrew, PSPLink starting with `trace=1`. The release build itself was smoke-tested over Wi-Fi (ping, shot, test). Not tested: commands over the USB cable in this version, PSPLink `--port`.\n\nUpdate: run `PSP/GAME/pspdb_setup/EBOOT.PBP` and press X (or copy `SEPLUGINS/pspdb/`), restart the PSP, take `pc/` from this release. Beta.\n"
+    },
+    {
+      "tag": "v2.7.0",
+      "url": "https://github.com/Solomag/psp-debug-bridge/releases/download/v2.7.0/pspdb-2.7.0.zip",
+      "published_at": "2026-12-18",
+      "size": 327357,
+      "sha256": "b06650400d6b7ab1506463e7ae16dcfab5af3d88e7a712f4b6d2c4a6e61af990",
+      "eboot_md5": "aea976eff2840f00504cccad02fb51a9",
+      "changelog": "New: memory inspection, contributed by @hrydgard (PR #1), for comparing a game's memory layout on a real PSP with an emulator's.\n- `pspdb mem [all]`: memory partitions and every block in them (UID, address, size, name) with the free gaps; `pspdb mem save FILE.json` adds threads and modules.\n- `pspdb ps`: threads now show their stack range, `gp` and entry address.\n- `pspdb peek ADDR LEN [FILE]`: read RAM, VRAM or the scratchpad (range-checked).\n- `pspdb trace`: log of memory allocations and frees, thread, FPL, VPL, message pipe and TLS pool creation, module loads. `trace=1` in `pspdb.ini` starts it when the plugin loads, before the game. The buffer is in kernel memory, so the game's own layout is unchanged.\n\nChecked on a PSP-3000 (6.61, ARK 5.3.0) over USB: mem, mem save, peek, ps, trace start/show/stop, and the older commands. `trace=1` at game start was tested by the contributor (PSP slim, LocoRoco), not on the PSP-3000.\n\nUpdate: run `PSP/GAME/pspdb_setup/EBOOT.PBP` and press X (or copy `SEPLUGINS/pspdb/`), restart the PSP, take `pc/` from this release. Beta.\n"
+    },
+    {
+      "tag": "v2.6.1",
+      "url": "https://github.com/Solomag/psp-debug-bridge/releases/download/v2.6.1/pspdb-2.6.1.zip",
+      "published_at": "2026-12-18",
+      "size": 300348,
+      "sha256": "95a2319a5aece6cc4ec90c14088367fc200f96cdf02c58c4e6550ef46ee16c6f",
+      "eboot_md5": "a1e31e0b8a2d2b4cee6dfe076a8b2594",
+      "changelog": "Fixes\n- Without `pyusb` the PC tool stopped with an error instead of falling back to Wi-Fi (also on Windows). `pspdb view` without Tk now prints a clear message.\n\nLinux and macOS\n- Checked on Linux (Ubuntu 24.04 in WSL) over Wi-Fi: ping, info, shot, get, put, ls, rm, press, battery. Linux USB and macOS are untested.\n- The repository now builds PSPLink's `usbhostfs_pc` and `pspsh` for Linux and macOS (Actions, \"PSPLink host tools\"). They are unmodified psplinkusb, start fine, but have not been tried against a PSP.\n\nInstall and update are the same as in 2.6.0: run `PSP/GAME/pspdb_setup/EBOOT.PBP` and press X (or copy `SEPLUGINS/pspdb/`), restart the PSP, take `pc/` from this release. Beta, tested on a PSP-3000 with ARK 6.61 only.\n"
+    },
+    {
       "tag": "v2.6.0",
       "url": "https://github.com/Solomag/psp-debug-bridge/releases/download/v2.6.0/pspdb-2.6.0.zip",
       "published_at": "2026-12-17",
       "size": 299880,
       "sha256": "0ba7aff3bb97ace16f7f5687487f5d8f29299b2d2783242b90b8dccc8058597f",
       "eboot_md5": "bdc74b32be8309f934ff80b1d13de41f"
+    },
+    {
+      "tag": "v2.5.1",
+      "url": "https://github.com/Solomag/psp-debug-bridge/releases/download/v2.5.1/pspdb-2.5.1.zip",
+      "published_at": "2026-12-17",
+      "size": 221439,
+      "sha256": "8530e6fb9a338291fca300e45d7a178b7d422127df644cfada0a7a3d73f2d74e",
+      "eboot_md5": "e406874730fcfb74d2ec7b45e272af9b",
+      "changelog": "## 2.5.1\n\n- Fix: the setup program (`PSP/GAME/pspdb_setup`) showed a black screen on PSP-3000 with ARK 6.61. It now sets the frame buffer itself, and the debug link's `shot` can capture it too.\n\nEverything else as in 2.5.0: unpack the zip into the root of the Memory Stick, run *PSP Debug Bridge setup*, restart the PSP. The PC tool is in `pc/`. Status: beta, tested on PSP-3000 with ARK only (see the README).\n"
+    },
+    {
+      "tag": "v2.5.0",
+      "url": "https://github.com/Solomag/psp-debug-bridge/releases/download/v2.5.0/pspdb-2.5.0.zip",
+      "published_at": "2026-12-17",
+      "size": 221386,
+      "sha256": "4b07d8a3cb5c2187449b90cb2ecd7ff28c9c18d331747c8e747430f0419c9b23",
+      "eboot_md5": "655a91349a7e0a41515435529cfa8a4e",
+      "changelog": "## 2.5.0\n\n- **Setup program** `PSP/GAME/pspdb_setup` in the zip: on the PSP press X to switch the plugin on in `PLUGINS.TXT` (vsh, umd, homebrew), triangle to switch it off. It also switches an old RemoteControl 1.x off and keeps a backup copy of your `PLUGINS.TXT`. No hand editing needed.\n- Plugin icon `ICON0.PNG` and a `.pspdx` file for the PSPDX catalog.\n\nInstall: unpack the zip into the root of the Memory Stick, run *PSP Debug Bridge setup*, restart the PSP. The PC tool is in `pc/`. Status: beta, tested on PSP-3000 with ARK only (see the README).\n"
     }
   ],
   "tags": [

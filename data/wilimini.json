@@ -8,6 +8,24 @@
   "category": "application",
   "releases": [
     {
+      "tag": "v4.1",
+      "url": "https://github.com/wilimini/WiliMini/releases/download/v4.1/WiliMini-v4.1.zip",
+      "published_at": "2026-12-22",
+      "size": 14681663,
+      "sha256": "dc40e9df0b46f1e97e561f6bf7269492a6cc69fc21b888b994dfe1915f79da38",
+      "eboot_md5": "1e6a48448c8bf6633a2a26d073032b91",
+      "changelog": "## What's Changed\n* feat(decoder): hardware explicit & implicit weighted prediction in AVC MC by @xeonliu in https://github.com/wilimini/WiliMini/pull/72\n\n\n**Full Changelog**: https://github.com/wilimini/WiliMini/compare/v4.0...v4.1"
+    },
+    {
+      "tag": "v4.0",
+      "url": "https://github.com/wilimini/WiliMini/releases/download/v4.0/WiliMini-v4.0.zip",
+      "published_at": "2026-12-22",
+      "size": 14677665,
+      "sha256": "1bda5c73493c72cfb48c99ca34529eea44399aa536460e9b301192aa38e93d7f",
+      "eboot_md5": "2f95cad9fd5ba2870bd2b28bde0ea850",
+      "changelog": "## What's Changed\n* fix(tv-out): wait for VBlank before updating interlaced scanout buffer by @xeonliu in https://github.com/wilimini/WiliMini/pull/65\n* feat(search): support switching search categories (video, bangumi, cinema) by @xeonliu in https://github.com/wilimini/WiliMini/pull/70\n* feat(decoder): standalone PSP AVC Bank 0x04xx hardware motion compensation by @xeonliu in https://github.com/wilimini/WiliMini/pull/68\n\n\n**Full Changelog**: https://github.com/wilimini/WiliMini/compare/v3.12...v4.0"
+    },
+    {
       "tag": "v3.12",
       "url": "https://github.com/wilimini/WiliMini/releases/download/v3.12/WiliMini-v3.12.zip",
       "published_at": "2026-12-15",
