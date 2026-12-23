@@ -121,7 +121,7 @@ function applyFilters() {
         continue;
       }
     }
-    if (search.length > 0) {
+    if (search.length > 3) {
       // If a search string is set and it doesn't match anything, skip this entry
       if (
         !catalog[i]["name"].toLowerCase().includes(search.toLowerCase()) &&
